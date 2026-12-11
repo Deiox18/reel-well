@@ -9,8 +9,10 @@
   <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Pinyon+Script&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css?v=10">
+  <!-- Fonts load without blocking the first paint -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Pinyon+Script&family=Poppins:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Pinyon+Script&family=Poppins:wght@400;500;600&display=swap"></noscript>
+  <link rel="stylesheet" href="./css/styles.css?v=13">
   <script>
     /* Decide before first paint whether the film-leader intro plays */
     (function () {
@@ -73,7 +75,7 @@
     <section class="cover" id="cover" aria-label="Cover">
       <div class="cover__media" data-parallax="0.25">
         <img src="./assets/img/cover.webp"
-             srcset="./assets/img/cover-sm.webp 960w, ./assets/img/cover.webp 2400w"
+             srcset="./assets/img/cover-sm.webp 960w, ./assets/img/cover-md.webp 1440w, ./assets/img/cover.webp 2400w"
              sizes="100vw"
              alt="Three friends on a sofa, seen from behind, watching an old TV in a living room lit by a warm lamp at night."
              fetchpriority="high">
@@ -450,7 +452,7 @@
           </div>
           <div class="crossword__layout">
             <div class="crossword__board">
-              <div class="cw-grid" id="cw-grid" role="grid" aria-label="Crossword grid"></div>
+              <div class="cw-grid" id="cw-grid" role="group" aria-label="Crossword grid"></div>
               <p class="cw-active" id="cw-active" aria-live="polite"></p>
               <div class="cw-actions">
                 <button type="button" class="btn" id="cw-check">Check</button>
@@ -641,8 +643,8 @@
     </div>
   </footer>
 
-  <script src="./js/main.js?v=10" defer></script>
-  <script src="./js/quiz.js?v=10" defer></script>
-  <script src="./js/crossword.js?v=10" defer></script>
+  <script src="./js/main.js?v=13" defer></script>
+  <script src="./js/quiz.js?v=13" defer></script>
+  <script src="./js/crossword.js?v=13" defer></script>
 </body>
 </html>

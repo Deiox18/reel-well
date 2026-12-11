@@ -85,8 +85,7 @@
     for (let c = 0; c < cols; c++) {
       const id = key(r, c);
       const cell = document.createElement('div');
-      cell.setAttribute('role', 'gridcell');
-      if (!solution.has(id)) { cell.className = 'cw-cell cw-cell--empty'; gridEl.appendChild(cell); continue; }
+      if (!solution.has(id)) { cell.className = 'cw-cell cw-cell--empty'; cell.setAttribute('aria-hidden', 'true'); gridEl.appendChild(cell); continue; }
       cell.className = 'cw-cell';
       cell.dataset.id = id;
       if (numberAt.has(id)) {

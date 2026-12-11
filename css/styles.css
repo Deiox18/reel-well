@@ -17,7 +17,7 @@
   --line: rgba(244, 233, 216, .16);
 
   --f-logo: "Pinyon Script", cursive;
-  --f-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --f-display: "Fraunces", Georgia, "Times New Roman", serif;
   --f-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --wrap: 1360px;
@@ -41,8 +41,9 @@ body {
   background: var(--night);
   color: var(--muted);
   font-family: var(--f-body);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
+  font-optical-sizing: auto;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -81,9 +82,9 @@ em { font-style: italic; }
 .label {
   display: block;
   font-family: var(--f-body);
-  font-size: .72rem;
+  font-size: .78rem;
   font-weight: 500;
-  letter-spacing: .3em;
+  letter-spacing: .24em;
   text-transform: uppercase;
   color: var(--amber);
   margin: 0 0 1rem;
@@ -107,15 +108,15 @@ em { font-style: italic; }
 }
 .display {
   font-family: var(--f-display);
-  font-weight: 500;
+  font-weight: 600;
   font-size: clamp(2.5rem, 5.4vw, 5.2rem);
-  line-height: 1.02;
-  letter-spacing: -.02em;
+  line-height: 1.05;
+  letter-spacing: -.015em;
   color: var(--cream);
   margin: 0 0 1.5rem;
   text-wrap: balance;
 }
-.display em { color: var(--amber); font-weight: 400; }
+.display em { color: var(--amber); font-weight: 500; }
 .display--xl { font-size: clamp(2.9rem, 7.4vw, 7.4rem); }
 .display--sm { font-size: clamp(2rem, 3.6vw, 3.4rem); }
 .section--paper .display { color: var(--ink); }
@@ -432,7 +433,7 @@ em { font-style: italic; }
   width: 100%;
   max-width: 1500px;
   margin: 0 auto;
-  padding: 5.2rem var(--pad) 2.2rem;
+  padding: clamp(4.2rem, 10vh, 5.4rem) var(--pad) clamp(.8rem, 3vh, 2.2rem);
   display: grid;
   grid-template-rows: auto auto 1fr auto auto;
   min-height: 100%;
@@ -445,17 +446,17 @@ em { font-style: italic; }
 }
 .cover__logo {
   font-family: var(--f-logo);
-  font-size: clamp(3.6rem, 9vw, 8.5rem);
+  font-size: clamp(2.8rem, min(9vw, 13vh), 8.5rem);
   line-height: 1.1;
   text-align: center;
-  margin: .6rem 0 0;
+  margin: clamp(0rem, 1vh, .6rem) 0 0;
   color: var(--cream);
   text-shadow: 0 4px 40px rgba(0,0,0,.45);
 }
 .cover__lines {
   display: flex; justify-content: space-between; align-items: center; gap: 2rem;
   align-self: center;
-  padding: 1.5rem 0 2rem;
+  padding: clamp(.4rem, 2vh, 1.5rem) 0 clamp(.6rem, 3vh, 2rem);
 }
 .cover__line { max-width: 17rem; }
 .cover__line p { font-size: 1rem; line-height: 1.5; color: var(--cream); margin: 0; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
@@ -466,10 +467,10 @@ em { font-style: italic; }
   font-weight: 500;
   text-transform: uppercase;
   text-align: center;
-  font-size: clamp(2.9rem, min(8.2vw, 15vh), 9.4rem);
-  line-height: .92;
-  letter-spacing: -.025em;
-  margin: 0 0 1.4rem;
+  font-size: clamp(2.4rem, min(7.6vw, 11.5vh), 9rem);
+  line-height: .95;
+  letter-spacing: -.015em;
+  margin: 0 0 clamp(.5rem, 2.2vh, 1.4rem);
   text-shadow: 0 6px 50px rgba(0,0,0,.5);
 }
 .cover__title-line { display: block; overflow: hidden; padding-bottom: .06em; }
@@ -486,16 +487,16 @@ em { font-style: italic; }
 
 /* Cover entrance (after the intro) */
 .js .cover__top, .js .cover__logo, .js .cover__line, .js .cover__cue { opacity: 0; transform: translateY(18px); }
-.js .cover__title-line { opacity: 0; transform: translateY(60%); }
+.js .cover__title-line { opacity: .18; transform: translateY(22%); }
 .cover.is-live .cover__top, .cover.is-live .cover__logo, .cover.is-live .cover__line,
 .cover.is-live .cover__cue, .cover.is-live .cover__title-line {
   opacity: 1; transform: none;
   transition: opacity 1.4s var(--ease-out), transform 1.4s var(--ease-out);
 }
 .cover.is-live .cover__logo { transition-delay: .15s; }
-.cover.is-live .cover__title-line:nth-child(1) { transition-delay: .35s; }
-.cover.is-live .cover__title-line:nth-child(2) { transition-delay: .5s; }
-.cover.is-live .cover__title-line:nth-child(3) { transition-delay: .65s; }
+.cover.is-live .cover__title-line:nth-child(1) { transition-delay: .1s; }
+.cover.is-live .cover__title-line:nth-child(2) { transition-delay: .22s; }
+.cover.is-live .cover__title-line:nth-child(3) { transition-delay: .34s; }
 .cover.is-live .cover__line { transition-delay: .9s; }
 .cover.is-live .cover__line--right { transition-delay: 1.05s; }
 .cover.is-live .cover__cue { transition-delay: 1.3s; }
@@ -1283,4 +1284,11 @@ em { font-style: italic; }
   .js .cover__title-line, .js .cover__top, .js .cover__logo, .js .cover__line, .js .cover__cue { transform: none; }
   .pq-word { transform: none; }
   .flip { transition: transform .01ms; }
+}
+
+/* Big numbers and the cover headline: use a sturdier optical size so thin
+   strokes stay visible on a projector */
+.flip__big, .factbox__num, .toc-card__num, .spread__num, .ring__num,
+.q-end__score, .tips__list li::before, .cover__title, .display--xl {
+  font-variation-settings: "opsz" 40;
 }

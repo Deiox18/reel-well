@@ -161,30 +161,45 @@ const CONFIG = {
     const rail = $('.rail');
     const cover = $('#cover');
     const parallax = reduceMotion ? [] : $$('[data-parallax]');
+    const speeds = parallax.map((el) => parseFloat(el.dataset.parallax) || 0);
     let ticking = false;
+    // Layout values are measured only on load/resize, never during scroll
+    let maxScroll = 1, coverH = 1, vh = 1, hosts = [];
+
+    const measure = () => {
+      vh = window.innerHeight;
+      maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      coverH = cover.offsetHeight;
+      const y = window.scrollY;
+      hosts = parallax.map((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        return { top: r.top + y, h: r.height };
+      });
+    };
 
     const update = () => {
       ticking = false;
       const y = window.scrollY;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
-      const pastCover = y > cover.offsetHeight * 0.75;
+      // writes only below this line
+      bar.style.transform = `scaleX(${Math.min(1, y / maxScroll)})`;
       topbar.classList.toggle('is-solid', y > 60);
-      rail.classList.toggle('is-visible', pastCover);
-
-      const vh = window.innerHeight;
-      for (const el of parallax) {
-        const host = el.parentElement;
-        const r = host.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) continue;
-        const speed = parseFloat(el.dataset.parallax) || 0;
-        const offset = (r.top + r.height / 2 - vh / 2) * speed * -1;
-        el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+      rail.classList.toggle('is-visible', y > coverH * 0.75);
+      for (let i = 0; i < parallax.length; i++) {
+        const top = hosts[i].top - y;
+        if (top + hosts[i].h < -200 || top > vh + 200) continue;
+        const offset = (top + hosts[i].h / 2 - vh / 2) * speeds[i] * -1;
+        parallax[i].style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
       }
     };
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    const onResize = () => { measure(); onScroll(); };
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    window.addEventListener('resize', onResize);
+    // fonts, images and the review/summary change page height after load
+    window.addEventListener('load', onResize);
+    if (document.fonts) document.fonts.ready.then(onResize);
+    new ResizeObserver(() => onResize()).observe(document.body);
+    measure();
     update();
   }
 
@@ -298,7 +313,7 @@ const CONFIG = {
     const start = () => { if (!running) { running = true; raf = requestAnimationFrame(draw); } };
     const stop = () => { running = false; cancelAnimationFrame(raf); };
 
-    resize();
+    requestAnimationFrame(resize);   // measure after the first layout, not during boot
     window.addEventListener('resize', () => { resize(); });
     new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop())).observe(cover);
     document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
@@ -314,7 +329,7 @@ const CONFIG = {
   /* ---------------- Large background images, only when needed ---------------- */
   function setupLazyBackgrounds() {
     const imgs = $$('img[data-src-lg]');
-    if (window.innerWidth < 1000) return;
+    if (!window.matchMedia('(min-width: 1000px)').matches) return;   // no layout read
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
