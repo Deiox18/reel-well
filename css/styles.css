@@ -910,12 +910,7 @@ em { font-style: italic; }
   border-radius: 22px;
   background: rgba(20, 16, 18, .86);
   border: 1px solid rgba(143,195,230,.28);
-  box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 80px -10px rgba(143,195,230,.25), inset 0 0 60px rgba(143,195,230,.05);
-  animation: tv-shadow 6s ease-in-out infinite;
-}
-@keyframes tv-shadow {
-  0%, 100% { box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 60px -20px rgba(143,195,230,.2), inset 0 0 60px rgba(143,195,230,.04); }
-  50% { box-shadow: 0 0 0 1px rgba(0,0,0,.6), 0 0 100px -10px rgba(143,195,230,.35), inset 0 0 60px rgba(143,195,230,.08); }
+  box-shadow: 0 0 0 1px rgba(0,0,0,.6), inset 0 0 60px rgba(143,195,230,.05);
 }
 .quiz__bar, .crossword__head {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
@@ -1216,8 +1211,7 @@ em { font-style: italic; }
   border-radius: 16px;
   background: linear-gradient(135deg, rgba(38,27,21,.92), rgba(18,14,16,.92));
   border: 1px solid rgba(143,195,230,.25);
-  animation: tv-shadow 6s ease-in-out infinite;
-  backdrop-filter: blur(10px);
+  position: relative;
 }
 .player__btn {
   width: 3.4rem; height: 3.4rem;
@@ -1241,7 +1235,7 @@ em { font-style: italic; }
 .player__soon { grid-column: 1 / -1; font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: var(--amber); margin: 0; }
 .player video { grid-column: 1 / -1; width: 100%; border-radius: 10px; background: #000; }
 .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
-.eq i { width: 3px; background: var(--tv); border-radius: 1px; height: 30%; }
+.eq i { width: 3px; height: 100%; background: var(--tv); border-radius: 1px; transform-origin: 50% 100%; transform: scaleY(.3); }
 .player.is-playing .eq i { animation: eq 1s ease-in-out infinite; }
 .player.is-playing .eq i:nth-child(2) { animation-delay: -.3s; }
 .player.is-playing .eq i:nth-child(3) { animation-delay: -.6s; }
@@ -1249,7 +1243,7 @@ em { font-style: italic; }
 .player.is-soon .eq i { animation: eq 2.4s ease-in-out infinite; opacity: .55; }
 .player.is-soon .eq i:nth-child(2) { animation-delay: -.8s; }
 .player.is-soon .eq i:nth-child(3) { animation-delay: -1.6s; }
-@keyframes eq { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+@keyframes eq { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
 
 /* ==========================================================================
    Scroll reveals
@@ -1291,4 +1285,14 @@ em { font-style: italic; }
 .flip__big, .factbox__num, .toc-card__num, .spread__num, .ring__num,
 .q-end__score, .tips__list li::before, .cover__title, .display--xl {
   font-variation-settings: "opsz" 40;
+}
+
+/* Slow blue TV glow, animated with opacity only (cheap for the browser) */
+.quiz::after, .crossword::after, .player::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 0 90px -10px rgba(143,195,230,.38);
+  opacity: .35;
+  animation: tv-glow 6s ease-in-out infinite;
+  pointer-events: none;
 }

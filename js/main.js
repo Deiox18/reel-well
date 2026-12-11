@@ -45,7 +45,7 @@ const CONFIG = {
     let finished = false;
 
     intro.removeAttribute('aria-hidden');
-    skip.focus({ preventScroll: true });
+    // (no auto-focus: it forced an early layout; Esc or Tab + Enter skip the intro)
 
     const finish = () => {
       if (finished) return;
@@ -163,14 +163,16 @@ const CONFIG = {
     const parallax = reduceMotion ? [] : $$('[data-parallax]');
     const speeds = parallax.map((el) => parseFloat(el.dataset.parallax) || 0);
     let ticking = false;
-    // Layout values are measured only on load/resize, never during scroll
-    let maxScroll = 1, coverH = 1, vh = 1, hosts = [];
+    // Layout values are measured only a few times (load, fonts, resize),
+    // never during scroll. The scroll position is read in the scroll event.
+    let maxScroll = 1, coverH = 1, vh = 1, hosts = parallax.map(() => ({ top: 0, h: 0 }));
+    let y = 0;   // set by measure() on the first frame
 
     const measure = () => {
       vh = window.innerHeight;
       maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
       coverH = cover.offsetHeight;
-      const y = window.scrollY;
+      y = window.scrollY;
       hosts = parallax.map((el) => {
         const r = el.parentElement.getBoundingClientRect();
         return { top: r.top + y, h: r.height };
@@ -179,7 +181,6 @@ const CONFIG = {
 
     const update = () => {
       ticking = false;
-      const y = window.scrollY;
       // writes only below this line
       bar.style.transform = `scaleX(${Math.min(1, y / maxScroll)})`;
       topbar.classList.toggle('is-solid', y > 60);
@@ -191,16 +192,24 @@ const CONFIG = {
         parallax[i].style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
       }
     };
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    const onResize = () => { measure(); onScroll(); };
+    const onScroll = () => {
+      y = window.scrollY;
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    };
+    // Re-measure at most once per frame, at the start of the frame
+    let measurePending = false;
+    const remeasure = () => {
+      if (measurePending) return;
+      measurePending = true;
+      requestAnimationFrame(() => { measurePending = false; measure(); update(); });
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize);
-    // fonts, images and the review/summary change page height after load
-    window.addEventListener('load', onResize);
-    if (document.fonts) document.fonts.ready.then(onResize);
-    new ResizeObserver(() => onResize()).observe(document.body);
-    measure();
-    update();
+    window.addEventListener('resize', remeasure);
+    // fonts, images and the review/summary can change the page height after load
+    window.addEventListener('load', remeasure);
+    if (document.fonts) document.fonts.ready.then(remeasure);
+    document.addEventListener('rw:content', remeasure);
+    remeasure();
   }
 
   /* ---------------- Reveals (staggered), develop, count-up ---------------- */
@@ -515,6 +524,7 @@ const CONFIG = {
         // Opened as a local file (file://): fetch is blocked. Keep the placeholder.
       }
     }));
+    document.dispatchEvent(new Event('rw:content'));   // page height may have changed
   }
 
   /* ---------------- Media slots ---------------- */
