@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reel Well · Issue 01 · December 2026</title>
+  <meta name="description" content="Reel Well, a digital magazine about how movies and series can help students feel happier. Issue 01, December 2026.">
+  <meta name="theme-color" content="#120C09">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800&family=Pinyon+Script&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css?v=10">
+  <script>
+    /* Decide before first paint whether the film-leader intro plays */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      var force = /[?&]intro\b/.test(location.search);
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var seen = false;
+      try { seen = sessionStorage.getItem('rw-intro-seen') === '1'; } catch (e) {}
+      if (force || (!reduce && !seen)) d.classList.add('intro-on');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contents">Skip to contents</a>
+
+  <!-- ============ 0 · FILM-LEADER INTRO ============ -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__frame">
+      <div class="intro__sweep"></div>
+      <svg class="intro__marks" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="150" />
+        <circle cx="200" cy="200" r="120" />
+        <line x1="200" y1="0" x2="200" y2="400" />
+        <line x1="0" y1="200" x2="400" y2="200" />
+      </svg>
+      <span class="intro__num" id="intro-num">3</span>
+    </div>
+    <button class="intro__skip" id="intro-skip" type="button">Skip intro →</button>
+  </div>
+
+  <!-- Global layers -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><div class="progress__bar" id="progress-bar"></div></div>
+
+  <!-- ============ HEADER / STICKY CONTENTS ============ -->
+  <header class="topbar" id="topbar">
+    <a class="topbar__logo" href="#cover" aria-label="Reel Well, back to the cover">Reel Well</a>
+    <span class="topbar__current" id="topbar-current" aria-live="polite"></span>
+    <button class="topbar__menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="topbar__menu-label">Contents</span>
+      <span class="topbar__burger" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </header>
+
+  <nav class="menu" id="menu" aria-label="Table of contents" hidden>
+    <div class="menu__inner">
+      <p class="label">In this issue</p>
+      <ol class="menu__list" id="menu-list"></ol>
+    </div>
+  </nav>
+
+  <nav class="rail" aria-label="Section navigation">
+    <ol class="rail__list" id="rail-list"></ol>
+  </nav>
+
+  <main id="main">
+
+    <!-- ============ 1 · COVER ============ -->
+    <section class="cover" id="cover" aria-label="Cover">
+      <div class="cover__media" data-parallax="0.25">
+        <img src="./assets/img/cover.webp"
+             srcset="./assets/img/cover-sm.webp 960w, ./assets/img/cover.webp 2400w"
+             sizes="100vw"
+             alt="Three friends on a sofa, seen from behind, watching an old TV in a living room lit by a warm lamp at night."
+             fetchpriority="high">
+      </div>
+      <div class="cover__shade" aria-hidden="true"></div>
+      <div class="beam" aria-hidden="true">
+        <div class="beam__cone"></div>
+        <canvas class="beam__dust" id="dust"></canvas>
+      </div>
+
+      <div class="cover__inner">
+        <div class="cover__top">
+          <span>December 2026</span>
+          <span>Issue 01</span>
+        </div>
+        <p class="cover__logo">Reel Well</p>
+
+        <div class="cover__lines">
+          <div class="cover__line">
+            <span class="label">Comfort TV</span>
+            <p>Your comfort show can restore energy between deadlines.</p>
+          </div>
+          <div class="cover__line cover__line--right">
+            <span class="label">Movie Night</span>
+            <p>Stories feel different when shared with friends.</p>
+          </div>
+        </div>
+
+        <h1 class="cover__title">
+          <span class="cover__title-line">Rewatching</span>
+          <span class="cover__title-line">Is <em>Not</em></span>
+          <span class="cover__title-line">Wasting Time</span>
+        </h1>
+
+        <a class="cover__cue" href="#contents">Press play <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <!-- ============ 2 · CONTENTS ============ -->
+    <section class="section contents" id="contents" aria-labelledby="contents-title">
+      <span class="bigword" data-parallax="-0.15" aria-hidden="true">REEL</span>
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="label">Issue 01 · December 2026</p>
+          <h2 class="display" id="contents-title">In this <em>issue</em></h2>
+          <p class="guiding">
+            <span class="label label--muted">Our guiding question</span>
+            To get out of the academic routine, how can movies and series help students to be happier?
+          </p>
+        </header>
+        <ol class="toc-grid" id="toc-grid"></ol>
+      </div>
+    </section>
+
+    <div class="filmstrip" aria-hidden="true">
+      <div class="filmstrip__track">
+        <span>Editor's letter</span><span>Main feature</span><span>Science corner</span><span>Culture on Screen</span><span>Top lists</span><span>Play zone</span><span>Did you know?</span><span>Watch with intention</span>
+      </div>
+    </div>
+
+    <!-- ============ 3 · EDITOR'S LETTER ============ -->
+    <section class="section editor" id="editor" aria-labelledby="editor-title"
+             data-toc-num="01" data-toc-title="Editor's letter" data-toc-blurb="Why we made this issue.">
+      <div class="wrap editor__grid">
+        <figure class="editor__photo develop">
+          <img src="./assets/img/editor.webp"
+               srcset="./assets/img/editor-sm.webp 960w, ./assets/img/editor.webp 1920w"
+               sizes="(min-width: 900px) 45vw, 100vw" loading="lazy" decoding="async"
+               alt="A dark, cosy room at night: a warm lamp, plants and a small vintage TV glowing with static.">
+        </figure>
+        <div class="editor__text">
+          <header class="section-head reveal">
+            <p class="num">01</p>
+            <p class="label">Editor's letter</p>
+            <h2 class="display" id="editor-title">Welcome to <em>Reel Well</em></h2>
+          </header>
+          <div class="reveal">
+            <p class="letter">Between exams, projects and deadlines, it can feel like there is no time to breathe. In this issue we explore something many of us already do: watching movies and series. We looked at real studies to find out when a story helps us recharge, and when it starts to hurt. Grab a snack and press play.</p>
+            <p class="signoff">The Reel Well team</p>
+          </div>
+          <div class="media-slot reveal" data-slot="A"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4 · MAIN FEATURE ============ -->
+    <section class="feature" id="feature" aria-labelledby="feature-title"
+             data-toc-num="02" data-toc-title="Main feature" data-toc-blurb="Rewatching is not wasting time.">
+      <div class="feature__hero">
+        <div class="feature__media" data-parallax="0.2">
+          <img src="./assets/img/feature.webp"
+               srcset="./assets/img/feature-sm.webp 960w, ./assets/img/feature.webp 1920w"
+               sizes="100vw" loading="lazy" decoding="async"
+               alt="People on a sofa in a dark room, their faces lit by the blue glow of a screen.">
+        </div>
+        <div class="feature__hero-text wrap">
+          <p class="num reveal">02</p>
+          <p class="label reveal">Main feature</p>
+          <h2 class="display display--xl reveal" id="feature-title">Rewatching Is <em>Not</em> Wasting Time</h2>
+          <p class="dek reveal">How your favorite series can help you recharge, without the guilt</p>
+        </div>
+      </div>
+
+      <div class="section feature__body">
+        <span class="bigword bigword--right" data-parallax="-0.12" aria-hidden="true">WATCH</span>
+        <div class="wrap feature__grid">
+          <article class="article">
+            <p class="dropcap reveal">It is 10 p.m. You survived a full day of classes and an exam you didn't even complete. You open your laptop, and instead of starting something new, you press play on the episode you have already seen five times. Then the guilt arrives: <em>I should be studying.</em></p>
+            <p class="reveal">Is that rewatch really a waste of time? Research suggests the answer is: it depends on how you do it.</p>
+
+            <p class="reveal"><strong class="runin">Your favorite show works like a friend.</strong> In four studies, one of them with 701 undergraduate students, Derrick et al. (2009) found that people turn to their favorite shows when they feel lonely, and that they feel less lonely while watching them. Thinking about a favorite show even protected students' self-esteem after they remembered a conflict with someone close. As one summary of the research puts it, a series is a snack, not a full meal: it does not replace real relationships.</p>
+
+            <p class="reveal"><strong class="runin">Familiar worlds give your energy back.</strong> In another study, students who had just finished a mentally draining task preferred familiar shows over new ones, and rewatching helped them recover energy and self-control (Derrick, 2013). This was a small study from a single lab, so we should treat it as a promising finding, not a proven fact. Still, it makes sense for exam season: after a hard day, your brain may not want a new plot to follow.</p>
+
+            <p class="reveal"><strong class="runin">The guilt trap.</strong> Using media to relax and wind down improves well-being. Using it to avoid your obligations is a different story: procrastination creates guilt, and that guilt reduces or even cancels the relaxing effect (Reinecke &amp; Hofmann, 2016; Reinecke et al., 2014). The most exhausted people benefited the least, because they felt guiltier. In other words, the same episode can recharge you or drain you, depending on why you pressed play.</p>
+
+            <blockquote class="pullquote reveal">
+              <p><span class="pq-word">“The</span> <span class="pq-word">same</span> <span class="pq-word">episode</span> <span class="pq-word">can</span> <span class="pq-word"><em>recharge</em></span> <span class="pq-word">you</span> <span class="pq-word">or</span> <span class="pq-word"><em>drain</em></span> <span class="pq-word">you,</span> <span class="pq-word">depending</span> <span class="pq-word">on</span> <span class="pq-word">why</span> <span class="pq-word">you</span> <span class="pq-word">pressed</span> <span class="pq-word">play.”</span></p>
+            </blockquote>
+
+            <p class="reveal"><strong class="runin">Feast-watching vs. cringe-watching.</strong> A survey of 800 people showed that binge-watching is not good or bad by itself (Pittman &amp; Steiner, 2021). When it was planned, social and attentive, which the authors call “feast-watching”, it predicted more well-being. When it was solo, accidental and distracted, which they call “cringe-watching”, it predicted more regret and less well-being.</p>
+
+            <p class="reveal"><strong class="runin">When it stops helping.</strong> There is a real downside. A large review found that binge-watching is associated with depression, loneliness, sleep problems, anxiety and stress, with the strongest links for stress (<i>r</i> = .32) and anxiety (<i>r</i> = .25) (Alimoradi et al., 2022). These are correlations: they do not prove that series cause the problems, because stressed people may also watch more.</p>
+
+            <div class="tips reveal">
+              <h3 class="tips__title">How to watch without guilt during the semester</h3>
+              <ol class="tips__list">
+                <li><strong>Finish the key task first.</strong> Even a small one. Then your break is earned, not stolen.</li>
+                <li><strong>Plan it.</strong> Choose the episode and the stopping time before you press play.</li>
+                <li><strong>Pay attention.</strong> Put your phone down. Half-watching is the “cringe” side of the habit.</li>
+                <li><strong>Invite someone.</strong> Watching with a friend or classmate turns a solo escape into a shared moment.</li>
+                <li><strong>Protect your sleep.</strong> If the next episode starts to eat your night, stop. Your exam will thank you.</li>
+              </ol>
+            </div>
+
+            <p class="note reveal">A good series can be a healthy pause, but it does not replace sleep, friends or professional help. If you feel low or overwhelmed for a long time, talk to a counselor or to your university's student well-being services.</p>
+
+            <!-- Self-check -->
+            <div class="selfcheck reveal" id="selfcheck">
+              <p class="label">Interactive self-check</p>
+              <h3 class="selfcheck__title">Feast-watcher or <em>cringe-watcher?</em></h3>
+              <p class="selfcheck__hint">Think about the last time you watched a series. Answer the four questions.</p>
+              <ol class="selfcheck__list">
+                <li>
+                  <span class="selfcheck__q">Did you choose what to watch and when to stop before starting?</span>
+                  <span class="yesno" role="group" aria-label="Answer for question 1"><button type="button" data-q="0" data-v="1">Yes</button><button type="button" data-q="0" data-v="0">No</button></span>
+                </li>
+                <li>
+                  <span class="selfcheck__q">Did you watch it with someone, or talk about it afterwards?</span>
+                  <span class="yesno" role="group" aria-label="Answer for question 2"><button type="button" data-q="1" data-v="1">Yes</button><button type="button" data-q="1" data-v="0">No</button></span>
+                </li>
+                <li>
+                  <span class="selfcheck__q">Were you paying attention, without scrolling on your phone?</span>
+                  <span class="yesno" role="group" aria-label="Answer for question 3"><button type="button" data-q="2" data-v="1">Yes</button><button type="button" data-q="2" data-v="0">No</button></span>
+                </li>
+                <li>
+                  <span class="selfcheck__q">Do you feel good about it afterwards, without guilt?</span>
+                  <span class="yesno" role="group" aria-label="Answer for question 4"><button type="button" data-q="3" data-v="1">Yes</button><button type="button" data-q="3" data-v="0">No</button></span>
+                </li>
+              </ol>
+              <div class="selfcheck__result" id="selfcheck-result" aria-live="polite"></div>
+            </div>
+
+            <div class="media-slot reveal" data-slot="B"></div>
+          </article>
+
+          <aside class="feature__aside">
+            <div class="factbox reveal">
+              <p class="label">Did you know?</p>
+              <ul class="factbox__list">
+                <li>
+                  <span class="factbox__num" data-count="701">701</span>
+                  <span>undergraduates took part in one of the studies on favorite shows and loneliness (Derrick et al., 2009).</span>
+                </li>
+                <li>
+                  <span class="factbox__num" data-count="800">800</span>
+                  <span>people answered the survey that separated feast-watching from cringe-watching (Pittman &amp; Steiner, 2021).</span>
+                </li>
+                <li>
+                  <span class="factbox__num" data-count="0.32" data-decimals="2" data-prefix="r = ">r = .32</span>
+                  <span>the strongest link between binge-watching and mental health problems was with stress (Alimoradi et al., 2022).</span>
+                </li>
+              </ul>
+            </div>
+            <div class="sidebar reveal">
+              <p class="label">Sidebar</p>
+              <h3 class="sidebar__title">Correlation is not causation</h3>
+              <p>When a study says two things are “associated”, it does not mean one causes the other. Binge-watching and anxiety go together, but it may be that anxious students watch more, not that watching makes them anxious.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="filmstrip filmstrip--reverse" aria-hidden="true">
+      <div class="filmstrip__track">
+        <span>Tragedy paradox</span><span>Movie night</span><span>Brave enough?</span><span>Endorphins</span><span>Resilience</span><span>Feast-watching</span><span>Elevation</span><span>Catharsis</span>
+      </div>
+    </div>
+
+    <!-- ============ 5 · SCIENCE CORNER ============ -->
+    <section class="section science" id="science" aria-labelledby="science-title"
+             data-toc-num="03" data-toc-title="Science corner" data-toc-blurb="Tears, movie nights and horror.">
+      <span class="bigword" data-parallax="-0.12" aria-hidden="true">PLAY</span>
+      <div class="wrap">
+        <header class="section-head section-head--center reveal">
+          <p class="num">03</p>
+          <p class="label">Science corner</p>
+          <h2 class="display" id="science-title">Three stories, <em>three studies</em></h2>
+        </header>
+
+        <!-- 01 -->
+        <article class="spread" aria-labelledby="sci1-title">
+          <figure class="spread__photo develop">
+            <img src="./assets/img/science-crying.webp"
+                 srcset="./assets/img/science-crying-sm.webp 960w, ./assets/img/science-crying.webp 1920w"
+                 sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" decoding="async"
+                 alt="Rows of empty red cinema seats in a dark theatre.">
+          </figure>
+          <div class="spread__text">
+            <p class="spread__num reveal">01</p>
+            <h3 class="spread__title reveal" id="sci1-title">Why Crying at a Movie Can Make You Happier</h3>
+            <p class="dek reveal">The “tragedy paradox” and the people we love</p>
+            <div class="reveal">
+              <p>Why do we choose movies that make us cry? It sounds strange: we open Netflix or buy a ticket just to feel sad. Researchers call this the tragedy paradox.</p>
+              <p>In one study, 361 university students watched a shortened version of the romantic drama <em>Atonement</em> (Knobloch-Westerwick et al., 2013). After the film, most of them felt sadder. But something interesting happened: the students whose sadness made them think about their own close relationships, such as their family, their partner and their friends, reported feeling happier with their lives.</p>
+              <p>In other words, the tears were not the important part. The important part was what the tears made them remember. A sad story can work like a mirror: when we see a character lose someone, we start to value the people we still have.</p>
+              <p>This does not mean that every sad movie will make you happy. If you watch a tragedy and only focus on the pain, you may simply feel bad. The happy effect appeared when people connected the story to their own lives.</p>
+              <p>Next time, after a sad movie, don't jump straight to the next video. Take two minutes to think about someone you care about. Even better, send them a message.</p>
+            </div>
+            <p class="tip reveal"><strong>Quick tip:</strong> Watch a tearjerker with a friend, then talk about it. The conversation may be the best part of the night.</p>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="spread spread--flip" aria-labelledby="sci2-title">
+          <figure class="spread__photo develop">
+            <img src="./assets/img/science-movienight.webp"
+                 srcset="./assets/img/science-movienight-sm.webp 960w, ./assets/img/science-movienight.webp 1920w"
+                 sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" decoding="async"
+                 alt="A bowl of popcorn being shared at a candle-lit table at night.">
+          </figure>
+          <div class="spread__text">
+            <p class="spread__num reveal">02</p>
+            <h3 class="spread__title reveal" id="sci2-title">Movie Night: Your Cheapest Stress Relief</h3>
+            <p class="dek reveal">Watching emotional stories together makes groups closer</p>
+            <div class="reveal">
+              <p>You don't need an expensive plan to feel better after a hard week. A movie night with friends may be enough.</p>
+              <p>Researchers at the University of Oxford showed groups of people either an emotional drama or a neutral documentary (Dunbar et al., 2016). Before and after the film, they measured two things: how much pain participants could tolerate, and how close they felt to the other people in their group.</p>
+              <p>The people who watched the emotional drama could tolerate more pain after the film. Scientists think this happens because strong emotions release endorphins, natural chemicals that make us feel good and reduce pain. These viewers also felt more connected to their group.</p>
+              <p>Why does this matter for students? Endorphins and social connection are two of the best protections against stress. When we laugh, cry or get nervous together, our brains start to see the group as “our people”.</p>
+              <p>So the next time your study group survives a hard week, skip the expensive plan. Choose a movie with strong emotions, turn off the lights, share some snacks and watch it together. Talk about it at the end.</p>
+            </div>
+            <p class="tip reveal"><strong>Quick tip:</strong> Phones away during the movie. Shared attention is what creates the bond.</p>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="spread" aria-labelledby="sci3-title">
+          <figure class="spread__photo develop">
+            <picture>
+              <source media="(min-width: 900px)" srcset="./assets/img/science-horror-portrait-sm.webp 600w, ./assets/img/science-horror-portrait.webp 1080w" sizes="45vw">
+              <img src="./assets/img/science-horror.webp"
+                   srcset="./assets/img/science-horror-sm.webp 960w, ./assets/img/science-horror.webp 1920w"
+                   sizes="100vw" loading="lazy" decoding="async"
+                   alt="A person hiding under a blanket on a sofa in a dim room, watching something scary.">
+            </picture>
+          </figure>
+          <div class="spread__text">
+            <p class="spread__num reveal">03</p>
+            <h3 class="spread__title reveal" id="sci3-title">Can Scary Movies Make You Braver?</h3>
+            <p class="dek reveal">Horror fans and resilience during COVID-19</p>
+            <div class="reveal">
+              <p>Do you love horror movies, or do you hide behind a pillow? Science has some good news for horror fans.</p>
+              <p>In 2020, at the beginning of the COVID-19 pandemic, researchers asked 310 people about their favorite movie genres and about how they were dealing with the crisis (Scrivner et al., 2021). Horror fans reported less psychological distress than other people. Fans of “prepper” stories, such as zombie, alien invasion and pandemic movies, said they felt more prepared for the real crisis.</p>
+              <p>How can a scary movie help? The researchers' idea is that horror works like safe practice. When you watch a monster on screen, your body feels real fear, but you know you are safe on your sofa. You practice controlling that fear, so when a real problem arrives, the feeling is not completely new.</p>
+              <p>But be careful with the conclusion. This was a survey, so it shows a relationship, not a cause. Maybe calm people simply enjoy horror more. And if scary movies give you nightmares before an exam, they are not your best study break.</p>
+            </div>
+            <p class="tip reveal"><strong>Quick tip:</strong> Try a horror movie with friends on a Friday night, not alone before a big test. Fear is more fun when you can scream together.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 6 · CULTURE ON SCREEN ============ -->
+    <section class="section section--paper culture" id="culture" aria-labelledby="culture-title"
+             data-toc-num="04" data-toc-title="Culture on Screen" data-toc-blurb="Derry Girls review and Culture Shock summary.">
+      <div class="wrap">
+        <header class="section-head section-head--center reveal">
+          <p class="num">04</p>
+          <p class="label">Culture on Screen</p>
+          <h2 class="display" id="culture-title">Culture on <em>Screen</em></h2>
+        </header>
+
+        <div class="culture__grid">
+          <article class="culture-card reveal" aria-labelledby="review-title">
+            <p class="label">Review</p>
+            <h3 class="culture-card__title" id="review-title"><em>Derry Girls</em></h3>
+            <div class="stars" id="review-stars" role="img" aria-label="Rating coming soon"></div>
+            <!-- The review text lives in content/review.html -->
+            <div class="culture-card__body" data-include="./content/review.html">
+              <p class="soon">Review coming soon.</p>
+            </div>
+          </article>
+
+          <article class="culture-card reveal" aria-labelledby="summary-title">
+            <p class="label">Summary</p>
+            <h3 class="culture-card__title" id="summary-title"><em>Culture Shock</em></h3>
+            <p class="culture-card__intro">Watching series from other countries is a small culture shock you can live from your sofa.</p>
+            <!-- The summary text lives in content/summary.html -->
+            <div class="culture-card__body" data-include="./content/summary.html">
+              <p class="soon">Summary coming soon.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7 · TOP LISTS ============ -->
+    <section class="section lists" id="lists" aria-labelledby="lists-title"
+             data-toc-num="05" data-toc-title="Top lists" data-toc-blurb="What to watch, by mood.">
+      <span class="bigword bigword--right" data-parallax="-0.12" aria-hidden="true">MOOD</span>
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="num">05</p>
+          <p class="label">Top lists</p>
+          <h2 class="display" id="lists-title">What's your <em>mood</em> tonight?</h2>
+        </header>
+        <div class="tabs reveal" role="tablist" aria-label="Choose a mood" id="list-tabs"></div>
+        <div class="list-panels" id="list-panels"></div>
+      </div>
+    </section>
+
+    <div class="filmstrip" aria-hidden="true">
+      <div class="filmstrip__track">
+        <span>Play zone</span><span>Trivia quiz</span><span>Crossword</span><span>Press start</span><span>Play zone</span><span>Trivia quiz</span><span>Crossword</span><span>Press start</span>
+      </div>
+    </div>
+
+    <!-- ============ 8 · PLAY ZONE ============ -->
+    <section class="section play" id="play" aria-labelledby="play-title"
+             data-toc-num="06" data-toc-title="Play zone" data-toc-blurb="Live trivia quiz and crossword.">
+      <div class="play__bg" data-parallax="0.15" aria-hidden="true">
+        <img src="./assets/img/play-sm.webp" data-src-lg="./assets/img/play.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="wrap">
+        <header class="section-head section-head--center reveal">
+          <p class="num">06</p>
+          <p class="label">Play zone</p>
+          <h2 class="display" id="play-title">Press <em>start</em></h2>
+        </header>
+
+        <div class="media-slot media-slot--center reveal" data-slot="C"></div>
+
+        <!-- Quiz -->
+        <div class="quiz reveal" id="quiz" aria-labelledby="quiz-heading">
+          <div class="quiz__bar">
+            <h3 class="quiz__heading" id="quiz-heading">Trivia quiz</h3>
+            <div class="quiz__tools">
+              <button type="button" class="icon-btn" id="quiz-sound" aria-pressed="false" title="Sound effects">
+                <span class="icon-btn__off">Sound: off</span><span class="icon-btn__on">Sound: on</span>
+              </button>
+              <button type="button" class="icon-btn" id="quiz-full" title="Fullscreen">Fullscreen</button>
+            </div>
+          </div>
+          <div class="quiz__screen" id="quiz-screen" aria-live="polite"></div>
+        </div>
+
+        <!-- Crossword -->
+        <div class="crossword reveal" id="crossword" aria-labelledby="cw-heading">
+          <div class="crossword__head">
+            <h3 class="quiz__heading" id="cw-heading">Crossword</h3>
+            <p class="crossword__hint">Click a square and type. Use the arrow keys to move. Click the same square again to switch direction.</p>
+          </div>
+          <div class="crossword__layout">
+            <div class="crossword__board">
+              <div class="cw-grid" id="cw-grid" role="grid" aria-label="Crossword grid"></div>
+              <p class="cw-active" id="cw-active" aria-live="polite"></p>
+              <div class="cw-actions">
+                <button type="button" class="btn" id="cw-check">Check</button>
+                <button type="button" class="btn btn--ghost" id="cw-reveal">Reveal</button>
+                <button type="button" class="btn btn--ghost" id="cw-clear">Clear</button>
+              </div>
+              <p class="cw-status" id="cw-status" aria-live="polite"></p>
+            </div>
+            <div class="cw-clues" id="cw-clues"></div>
+          </div>
+          <!-- Optional: if a CrosswordLabs version is created, add the link and QR code here. -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 9 · DID YOU KNOW + GLOSSARY ============ -->
+    <section class="section facts" id="facts" aria-labelledby="facts-title"
+             data-toc-num="07" data-toc-title="Did you know?" data-toc-blurb="Facts and glossary, as flip cards.">
+      <div class="facts__bg" data-parallax="0.15" aria-hidden="true">
+        <img src="./assets/img/facts-sm.webp" data-src-lg="./assets/img/facts.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="num">07</p>
+          <p class="label">Did you know?</p>
+          <h2 class="display" id="facts-title">Did you <em>know?</em></h2>
+          <p class="section-hint">Tap a card to flip it.</p>
+        </header>
+
+        <ul class="flip-grid">
+          <li class="reveal"><button type="button" class="flip" aria-pressed="false">
+            <span class="flip__face flip__front"><span class="flip__big">361</span><span class="flip__small">students</span></span>
+            <span class="flip__face flip__back">361 university students watched part of <em>Atonement</em>. Those who reflected on their close relationships felt happier afterwards (Knobloch-Westerwick et al., 2013).</span>
+          </button></li>
+          <li class="reveal"><button type="button" class="flip" aria-pressed="false">
+            <span class="flip__face flip__front"><span class="flip__big flip__big--word">Endorphins</span></span>
+            <span class="flip__face flip__back">Viewers of an emotional drama showed higher pain tolerance and felt closer to the group (Dunbar et al., 2016).</span>
+          </button></li>
+          <li class="reveal"><button type="button" class="flip" aria-pressed="false">
+            <span class="flip__face flip__front"><span class="flip__big">310</span><span class="flip__small">people</span></span>
+            <span class="flip__face flip__back">310 people: horror fans reported less psychological distress during COVID-19 (Scrivner et al., 2021).</span>
+          </button></li>
+          <li class="reveal"><button type="button" class="flip" aria-pressed="false">
+            <span class="flip__face flip__front"><span class="flip__big flip__big--word">Laughter</span></span>
+            <span class="flip__face flip__back">Watching a funny video was linked to lower cortisol, a stress hormone (Berk et al., 1989; Bains et al., 2014).</span>
+          </button></li>
+          <li class="reveal"><button type="button" class="flip" aria-pressed="false">
+            <span class="flip__face flip__front"><span class="flip__big flip__big--word">Elevation</span></span>
+            <span class="flip__face flip__back">Inspiring films create a feeling that increases connection and compassion toward others (Janicke &amp; Oliver, 2017; Oliver et al., 2018).</span>
+          </button></li>
+          <li class="reveal"><button type="button" class="flip" aria-pressed="false">
+            <span class="flip__face flip__front"><span class="flip__big flip__big--word">Two ways of watching</span></span>
+            <span class="flip__face flip__back">We watch for fun (hedonic) or for meaning (eudaimonic), and both can be good for us (Oliver et al., 2018; Zillmann, 1988).</span>
+          </button></li>
+          <li class="reveal"><button type="button" class="flip" aria-pressed="false">
+            <span class="flip__face flip__front"><span class="flip__big flip__big--word">Cinematherapy</span></span>
+            <span class="flip__face flip__back">Some therapists use films to help people explore emotions, but it is guided by professionals and needs more research (Sacilotto et al., 2022).</span>
+          </button></li>
+        </ul>
+
+        <header class="section-head glossary-head reveal" id="glossary">
+          <p class="label">Glossary</p>
+          <h3 class="display display--sm">Words to <em>know</em></h3>
+        </header>
+        <ul class="flip-grid flip-grid--glossary">
+          <li class="reveal"><button type="button" class="flip flip--term" aria-pressed="false">
+            <span class="flip__face flip__front"><span class="flip__term">Hedonic</span></span>
+            <span class="flip__face flip__back">Entertainment we choose just for fun and pleasure.</span>
+          </button></li>
+          <li class="reveal"><button type="button" class="flip flip--term" aria-pressed="false">
+            <span class="flip__face flip__front"><span class="flip__term">Eudaimonic</span></span>
+            <span class="flip__face flip__back">Entertainment we choose for meaning and reflection.</span>
+          </button></li>
+          <li class="reveal"><button type="button" class="flip flip--term" aria-pressed="false">
+            <span class="flip__face flip__front"><span class="flip__term">Social surrogacy</span></span>
+            <span class="flip__face flip__back">When a favorite show or character makes us feel less alone.</span>
+          </button></li>
+          <li class="reveal"><button type="button" class="flip flip--term" aria-pressed="false">
+            <span class="flip__face flip__front"><span class="flip__term">Elevation</span></span>
+            <span class="flip__face flip__back">A warm, inspired feeling after seeing kindness or courage.</span>
+          </button></li>
+          <li class="reveal"><button type="button" class="flip flip--term" aria-pressed="false">
+            <span class="flip__face flip__front"><span class="flip__term">Binge-watching</span></span>
+            <span class="flip__face flip__back">Watching many episodes of a series in a row.</span>
+          </button></li>
+          <li class="reveal"><button type="button" class="flip flip--term" aria-pressed="false">
+            <span class="flip__face flip__front"><span class="flip__term">Catharsis</span></span>
+            <span class="flip__face flip__back">An emotional release, often after a sad or scary story.</span>
+          </button></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 10 · CLOSING NOTE ============ -->
+    <section class="closing" id="closing" aria-labelledby="closing-title"
+             data-toc-num="08" data-toc-title="Closing note" data-toc-blurb="Watch with intention.">
+      <div class="closing__media" data-parallax="0.2" aria-hidden="true">
+        <img src="./assets/img/closing-sm.webp" data-src-lg="./assets/img/closing.webp" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="wrap closing__inner">
+        <p class="num reveal">08</p>
+        <p class="label reveal">Closing note</p>
+        <h2 class="display display--xl reveal" id="closing-title">Watch with <em>intention</em></h2>
+        <div class="closing__text reveal">
+          <p>Movies and series can help us feel happier when we use them with intention: as a planned break, shared with others, and without replacing sleep, real relationships or professional help. So tonight, choose your story, invite a friend, and press play without guilt.</p>
+          <p>If you feel low or overwhelmed for a long time, you are not alone. Talk to someone you trust or contact <strong>Bienestar Universitario</strong> at Universidad Nacional de Colombia.</p>
+          <!-- ✏️ BIENESTAR LINK: set the official URL in js/main.js → CONFIG.bienestarUrl -->
+          <p><a class="btn btn--amber" id="bienestar-link" href="#closing" aria-disabled="true">Bienestar Universitario · link coming soon</a></p>
+        </div>
+        <div class="media-slot media-slot--center reveal" data-slot="D"></div>
+      </div>
+    </section>
+
+    <!-- ============ 11 · REFERENCES ============ -->
+    <section class="section references" id="references" aria-labelledby="refs-title"
+             data-toc-num="09" data-toc-title="References" data-toc-blurb="Our sources, in APA 7.">
+      <div class="wrap wrap--narrow">
+        <details class="refs">
+          <summary>
+            <span class="num">09</span>
+            <span class="refs__title" id="refs-title">References</span>
+            <span class="refs__toggle" aria-hidden="true">+</span>
+          </summary>
+          <div class="refs__body">
+            <h3 class="label">Scientific sources</h3>
+            <ul class="apa">
+              <li>Alimoradi, Z., Jafari, E., Potenza, M. N., Lin, C.-Y., Wu, C.-Y., &amp; Pakpour, A. H. (2022). Binge-watching and mental health problems: A systematic review and meta-analysis. <i>International Journal of Environmental Research and Public Health, 19</i>(15), 9707. <a href="https://doi.org/10.3390/ijerph19159707">https://doi.org/10.3390/ijerph19159707</a></li>
+              <li>Bains, G. S., Berk, L. S., Daher, N., Lohman, E., Schwab, E., Petrofsky, J., &amp; Deshpande, P. (2014). The effect of humor on short-term memory in older adults: A new component for whole-person wellness. <i>Advances in Mind-Body Medicine, 28</i>(2), 16–24.</li>
+              <li>Berk, L. S., Tan, S. A., Fry, W. F., Napier, B. J., Lee, J. W., Hubbard, R. W., Lewis, J. E., &amp; Eby, W. C. (1989). Neuroendocrine and stress hormone changes during mirthful laughter. <i>The American Journal of the Medical Sciences, 298</i>(6), 390–396.</li>
+              <li>Derrick, J. L. (2013). Energized by television: Familiar fictional worlds restore self-control. <i>Social Psychological and Personality Science, 4</i>(3), 299–307. <a href="https://doi.org/10.1177/1948550612454889">https://doi.org/10.1177/1948550612454889</a></li>
+              <li>Derrick, J. L., Gabriel, S., &amp; Hugenberg, K. (2009). Social surrogacy: How favored television programs provide the experience of belonging. <i>Journal of Experimental Social Psychology, 45</i>(2), 352–362. <a href="https://doi.org/10.1016/j.jesp.2008.12.003">https://doi.org/10.1016/j.jesp.2008.12.003</a></li>
+              <li>Dunbar, R. I. M., Teasdale, B., Thompson, J., Budelmann, F., Duncan, S., van Emde Boas, E., &amp; Maguire, L. (2016). Emotional arousal when watching drama increases pain threshold and social bonding. <i>Royal Society Open Science, 3</i>(9), 160288. <a href="https://doi.org/10.1098/rsos.160288">https://doi.org/10.1098/rsos.160288</a></li>
+              <li>Janicke, S. H., &amp; Oliver, M. B. (2017). The relationship between elevation, connectedness, and compassionate love in meaningful films. <i>Psychology of Popular Media Culture, 6</i>(3), 274–289. <a href="https://doi.org/10.1037/ppm0000105">https://doi.org/10.1037/ppm0000105</a></li>
+              <li>Knobloch-Westerwick, S., Gong, Y., Hagner, H., &amp; Kerbeykian, L. (2013). Tragedy viewers count their blessings: Feeling low on fiction leads to feeling high on life. <i>Communication Research, 40</i>(6), 747–766. <a href="https://doi.org/10.1177/0093650212437758">https://doi.org/10.1177/0093650212437758</a></li>
+              <li>Oliver, M. B., Raney, A. A., Slater, M. D., Appel, M., Hartmann, T., Bartsch, A., Schneider, F. M., Janicke, S. H., Krämer, N., Mares, M.-L., Vorderer, P., Rieger, D., Dale, K. R., &amp; Das, E. (2018). Self-transcendent media experiences: Taking meaningful media to a higher level. <i>Journal of Communication, 68</i>(2), 380–389. <a href="https://doi.org/10.1093/joc/jqx020">https://doi.org/10.1093/joc/jqx020</a></li>
+              <li>Pittman, M., &amp; Steiner, E. (2021). Distinguishing feast-watching from cringe-watching: Planned, social, and attentive binge-watching predicts increased well-being and decreased regret. <i>Convergence: The International Journal of Research into New Media Technologies, 27</i>(5), 1507–1524. <a href="https://doi.org/10.1177/1354856521999183">https://doi.org/10.1177/1354856521999183</a></li>
+              <li>Reinecke, L., Hartmann, T., &amp; Eden, A. (2014). The guilty couch potato: The role of ego depletion in reducing recovery through media use. <i>Journal of Communication, 64</i>(4), 569–589. <a href="https://doi.org/10.1111/jcom.12107">https://doi.org/10.1111/jcom.12107</a></li>
+              <li>Reinecke, L., &amp; Hofmann, W. (2016). Slacking off or winding down? An experience sampling study on the drivers and consequences of media use for recovery versus procrastination. <i>Human Communication Research, 42</i>(3), 441–462. <a href="https://doi.org/10.1111/hcre.12082">https://doi.org/10.1111/hcre.12082</a></li>
+              <li>Sacilotto, E., Salvato, G., Villa, F., Salvi, F., &amp; Bottini, G. (2022). Through the looking glass: A scoping review of cinema and video therapy. <i>Frontiers in Psychology, 12</i>, 732246. <a href="https://doi.org/10.3389/fpsyg.2021.732246">https://doi.org/10.3389/fpsyg.2021.732246</a></li>
+              <li>Scrivner, C., Johnson, J. A., Kjeldgaard-Christiansen, J., &amp; Clasen, M. (2021). Pandemic practice: Horror fans and morbidly curious individuals are more psychologically resilient during the COVID-19 pandemic. <i>Personality and Individual Differences, 168</i>, 110397. <a href="https://doi.org/10.1016/j.paid.2020.110397">https://doi.org/10.1016/j.paid.2020.110397</a></li>
+              <li>Zillmann, D. (1988). Mood management through communication choices. <i>American Behavioral Scientist, 31</i>(3), 327–340. <a href="https://doi.org/10.1177/000276488031003005">https://doi.org/10.1177/000276488031003005</a></li>
+            </ul>
+
+            <h3 class="label">Popular sources, podcasts, videos and tools</h3>
+            <ul class="apa">
+              <li>Cleveland Clinic. (n.d.). <i>Is it bad for you to binge-watch TV shows?</i> Health Essentials. <a href="https://health.clevelandclinic.org/is-it-bad-for-you-to-binge-watch-tv-shows">https://health.clevelandclinic.org/is-it-bad-for-you-to-binge-watch-tv-shows</a></li>
+              <li>Crossword Labs. (n.d.). <i>Crossword Labs: Make a crossword puzzle</i>. <a href="https://crosswordlabs.com">https://crosswordlabs.com</a></li>
+              <li>Geraghty, R. (2019, February). <i>Film as the empathy machine</i> [Video]. TEDxTrinityCollegeDublin. <a href="https://www.ted.com/talks/roisin_geraghty_film_as_the_empathy_machine">https://www.ted.com/talks/roisin_geraghty_film_as_the_empathy_machine</a></li>
+              <li>Goldfarb, A. (2022, May 17). Why rewatching your favorite TV show is good for you. <i>TIME</i>. <a href="https://time.com/6177365/why-do-i-rewatch-tv-shows/">https://time.com/6177365/why-do-i-rewatch-tv-shows/</a></li>
+              <li>Kerr, M. (2018, April). <i>Why do we like to be scared?</i> [Video]. TEDxFoggyBottom. <a href="https://www.ted.com/talks/dr_margee_kerr_why_do_we_like_to_be_scared">https://www.ted.com/talks/dr_margee_kerr_why_do_we_like_to_be_scared</a></li>
+              <li>Kerr, M. (n.d.). <i>Why is being scared so fun?</i> [Video]. TED-Ed. <a href="https://ed.ted.com/lessons/why-do-we-like-to-scare-ourselves-margee-kerr">https://ed.ted.com/lessons/why-do-we-like-to-scare-ourselves-margee-kerr</a></li>
+              <li>Mamamia. (2025, April 27). The psychology behind rewatching comfort TV shows [Audio podcast episode]. In <i>The Quicky</i>. <a href="https://www.audible.com.au/pd/B0F6M67VYW">https://www.audible.com.au/pd/B0F6M67VYW</a></li>
+              <li>Vedantam, S. (Host). (2020, January 9). Tell me a story: What narratives reveal about the mind [Audio podcast episode]. In <i>Hidden Brain</i>. NPR.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <p class="footer__logo">Reel Well</p>
+        <p class="footer__issue">Issue 01 · December 2026</p>
+        <p class="footer__msg">Watch with intention.</p>
+      </div>
+      <div>
+        <p class="label">Made by</p>
+        <ul class="footer__names">
+          <li>Erick S. Sanchez</li>
+          <li>Diever S. Urbano</li>
+          <li>Juan D. Villanueva</li>
+          <li>Juan M. Palacios</li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">Course</p>
+        <p>Intensive English I – G8<br>Universidad Nacional de Colombia</p>
+        <p class="label footer__label-gap">Teacher</p>
+        <p>Senda Valentina María García Castaño</p>
+      </div>
+    </div>
+    <div class="wrap footer__base">
+      <p>Photos: Unsplash / Pexels. No movie posters or stills are used.</p>
+      <a href="#cover" class="footer__top">Back to the cover ↑</a>
+    </div>
+  </footer>
+
+  <script src="./js/main.js?v=10" defer></script>
+  <script src="./js/quiz.js?v=10" defer></script>
+  <script src="./js/crossword.js?v=10" defer></script>
+</body>
+</html>
