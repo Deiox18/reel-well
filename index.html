@@ -12,7 +12,7 @@
   <!-- Fonts load without blocking the first paint -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Pinyon+Script&family=Poppins:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Pinyon+Script&family=Poppins:wght@400;500;600&display=swap"></noscript>
-  <link rel="stylesheet" href="./css/styles.css?v=17">
+  <link rel="stylesheet" href="./css/styles.css?v=25">
   <script>
     /* Decide before first paint whether the film-leader intro plays */
     (function () {
@@ -46,27 +46,30 @@
       <p class="gate__hint">Press play</p>
     </div>
 
-    <!-- Step 2: the old film-leader countdown -->
+    <!-- Step 2: the old film-leader countdown.
+         Everything here moves with transform/opacity only (GPU), so it stays smooth. -->
     <div class="leader" id="leader" aria-hidden="true">
       <div class="leader__film">
-        <div class="leader__sweep"></div>
-        <svg class="leader__marks" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-          <line x1="800" y1="0" x2="800" y2="900" />
-          <line x1="0" y1="450" x2="1600" y2="450" />
-          <circle cx="800" cy="450" r="235" />
-          <circle cx="800" cy="450" r="205" />
-        </svg>
-        <span class="leader__num" id="intro-num">5</span>
+        <div class="leader__dial">
+          <div class="leader__sweep"></div>
+          <svg class="leader__marks" viewBox="0 0 500 500">
+            <circle cx="250" cy="250" r="235" />
+            <circle cx="250" cy="250" r="205" />
+          </svg>
+          <span class="leader__num" id="intro-num">5</span>
+        </div>
+        <i class="leader__grain"></i>
         <i class="leader__scratch"></i><i class="leader__scratch leader__scratch--b"></i>
-        <i class="leader__dust"></i>
       </div>
       <div class="leader__vignette"></div>
     </div>
+    <div class="intro__flash" aria-hidden="true"></div>
 
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <filter id="film-warp" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence id="film-turb" type="fractalNoise" baseFrequency="0.008 0.06" numOctaves="1" seed="1" />
-        <feDisplacementMap id="film-disp" in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G" />
+      <!-- a fixed (not animated) warp: drawn once per number, never per frame -->
+      <filter id="film-warp" x="-2%" y="-2%" width="104%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.05" numOctaves="1" seed="4" />
+        <feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </svg>
 
@@ -675,8 +678,8 @@
     </div>
   </footer>
 
-  <script src="./js/main.js?v=17" defer></script>
-  <script src="./js/quiz.js?v=17" defer></script>
-  <script src="./js/crossword.js?v=17" defer></script>
+  <script src="./js/main.js?v=25" defer></script>
+  <script src="./js/quiz.js?v=25" defer></script>
+  <script src="./js/crossword.js?v=25" defer></script>
 </body>
 </html>

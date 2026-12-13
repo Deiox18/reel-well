@@ -63,63 +63,45 @@ const CONFIG = {
     if (!root.classList.contains('intro-on')) { done(); return; }
     const intro = $('#intro');
     const num = $('#intro-num');
-    const sweep = $('.leader__sweep', intro);
     const skip = $('#intro-skip');
     const play = $('#gate-play');
-    const turb = $('#film-turb');
-    const disp = $('#film-disp');
     const FROM = 5;          // 5 · 4 · 3 · 2 · 1
-    const SEC = 850;         // ms per number
-    let start = null, raf = 0, finished = false, rolling = false, last = FROM, frame = 0;
+    const TICK = 850;        // ms per number (the sweep uses the same value)
+    let rolling = false, finished = false, timer = 0;
 
     intro.removeAttribute('aria-hidden');
+    intro.style.setProperty('--tick', TICK + 'ms');
 
-    const finish = () => {
+    // Ends the intro: the magazine appears under the warm flash, which then fades away.
+    const reveal = () => {
       if (finished) return;
       finished = true;
-      cancelAnimationFrame(raf);
+      clearTimeout(timer);
       document.removeEventListener('keydown', onKey);
       try { sessionStorage.setItem('rw-intro-seen', '1'); } catch (e) { /* private mode */ }
-      intro.classList.add('is-done');
+      intro.classList.add('is-revealing');          // stops every leader animation
       intro.setAttribute('aria-hidden', 'true');
       root.classList.remove('intro-on');
       done();
       setTimeout(() => intro.remove(), 1000);
     };
 
-    const burnOut = () => {
-      cancelAnimationFrame(raf);
-      intro.classList.add('is-burning');
-      // strong warp while the film "burns"
-      let k = 0;
-      const warp = () => {
-        k++;
-        disp.setAttribute('scale', String(6 + k * 4));
-        turb.setAttribute('seed', String(k));
-        if (k < 18 && !finished) raf = requestAnimationFrame(warp);
-      };
-      raf = requestAnimationFrame(warp);
-      setTimeout(finish, 650);
+    const jolt = () => {   // small shake when the number changes (GPU only)
+      if (num.animate) num.animate(
+        [{ transform: 'translateY(-4%) scale(1.05)', opacity: .5 }, { transform: 'none', opacity: .88 }],
+        { duration: 200, easing: 'steps(3)' });
     };
 
-    const tick = (t) => {
-      if (start === null) start = t;
-      const elapsed = t - start;
-      const n = FROM - Math.floor(elapsed / SEC);
-      if (n <= 0) { burnOut(); return; }
-      if (n !== last) {
-        last = n;
-        num.textContent = n;
-        num.classList.remove('is-new'); void num.offsetWidth; num.classList.add('is-new');
+    const count = (n) => {
+      if (n <= 0) {   // burn out, then reveal at the brightest moment
+        intro.classList.remove('is-counting');
+        intro.classList.add('is-burning');
+        timer = setTimeout(reveal, 600);
+        return;
       }
-      // a little wobble every few frames, bigger right when the number changes
-      if (++frame % 3 === 0) {
-        const fresh = (elapsed % SEC) < 120;
-        turb.setAttribute('seed', String(frame % 97));
-        disp.setAttribute('scale', fresh ? '16' : String(4 + Math.random() * 5));
-      }
-      sweep.style.setProperty('--sweep', (((elapsed % SEC) / SEC) * 360).toFixed(1) + 'deg');
-      raf = requestAnimationFrame(tick);
+      num.textContent = n;
+      jolt();
+      timer = setTimeout(() => count(n - 1), TICK);
     };
 
     const roll = () => {
@@ -128,16 +110,18 @@ const CONFIG = {
       enterFull();                       // the click lets the browser go full screen
       intro.classList.add('is-rolling');
       num.textContent = FROM;
-      setTimeout(() => { raf = requestAnimationFrame(tick); }, 350);
+      timer = setTimeout(() => { intro.classList.add('is-counting'); count(FROM); }, 400);
     };
 
     function onKey(e) {
-      if (e.key === 'Escape') { finish(); return; }
+      if (e.key === 'Escape') { reveal(); return; }
       if (!rolling && (e.key === 'Enter' || e.key === ' ') && e.target === document.body) { e.preventDefault(); roll(); }
     }
 
+    const warm = () => intro.classList.add('is-warming');
+    ['pointerenter', 'pointerdown', 'focus', 'touchstart'].forEach((ev) => play.addEventListener(ev, warm, { once: true, passive: true }));
     play.addEventListener('click', roll);
-    skip.addEventListener('click', finish);
+    skip.addEventListener('click', reveal);
     document.addEventListener('keydown', onKey);
   }
 
@@ -273,7 +257,8 @@ const CONFIG = {
     window.addEventListener('load', remeasure);
     if (document.fonts) document.fonts.ready.then(remeasure);
     document.addEventListener('rw:content', remeasure);
-    remeasure();
+    // first measure waits for "load": at the top of the page nothing needs it sooner
+    if (document.readyState === "complete") remeasure();
   }
 
   /* ---------------- Reveals (staggered), develop, count-up ---------------- */
@@ -386,7 +371,9 @@ const CONFIG = {
     const start = () => { if (!running) { running = true; raf = requestAnimationFrame(draw); } };
     const stop = () => { running = false; cancelAnimationFrame(raf); };
 
-    requestAnimationFrame(resize);   // measure after the first layout, not during boot
+    // measure after the page has loaded, never during boot (avoids a forced layout)
+    if (document.readyState === 'complete') requestAnimationFrame(resize);
+    else window.addEventListener('load', () => requestAnimationFrame(resize), { once: true });
     window.addEventListener('resize', () => { resize(); });
     new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop())).observe(cover);
     document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
