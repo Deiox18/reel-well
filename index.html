@@ -12,7 +12,7 @@
   <!-- Fonts load without blocking the first paint -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Pinyon+Script&family=Poppins:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Pinyon+Script&family=Poppins:wght@400;500;600&display=swap"></noscript>
-  <link rel="stylesheet" href="./css/styles.css?v=16">
+  <link rel="stylesheet" href="./css/styles.css?v=17">
   <script>
     /* Decide before first paint whether the film-leader intro plays */
     (function () {
@@ -29,18 +29,47 @@
 <body>
   <a class="skip-link" href="#contents">Skip to contents</a>
 
-  <!-- ============ 0 · FILM-LEADER INTRO ============ -->
+  <!-- ============ 0 · PRESS PLAY + FILM-LEADER INTRO ============ -->
   <div class="intro" id="intro" aria-hidden="true">
-    <div class="intro__frame">
-      <div class="intro__sweep"></div>
-      <svg class="intro__marks" viewBox="0 0 400 400" aria-hidden="true">
-        <circle cx="200" cy="200" r="150" />
-        <circle cx="200" cy="200" r="120" />
-        <line x1="200" y1="0" x2="200" y2="400" />
-        <line x1="0" y1="200" x2="400" y2="200" />
-      </svg>
-      <span class="intro__num" id="intro-num">3</span>
+    <!-- Step 1: the "theatre" waits for someone to press play -->
+    <div class="gate" id="gate">
+      <div class="gate__beam" aria-hidden="true"></div>
+      <p class="gate__kicker">Issue 01 · December 2026</p>
+      <p class="gate__logo">Reel Well</p>
+      <button class="gate__play" id="gate-play" type="button" aria-label="Play the intro and open the magazine">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="gate__ring" cx="50" cy="50" r="46" />
+          <circle class="gate__ring gate__ring--in" cx="50" cy="50" r="38" />
+          <path class="gate__tri" d="M42 33 L70 50 L42 67 Z" />
+        </svg>
+      </button>
+      <p class="gate__hint">Press play</p>
     </div>
+
+    <!-- Step 2: the old film-leader countdown -->
+    <div class="leader" id="leader" aria-hidden="true">
+      <div class="leader__film">
+        <div class="leader__sweep"></div>
+        <svg class="leader__marks" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+          <line x1="800" y1="0" x2="800" y2="900" />
+          <line x1="0" y1="450" x2="1600" y2="450" />
+          <circle cx="800" cy="450" r="235" />
+          <circle cx="800" cy="450" r="205" />
+        </svg>
+        <span class="leader__num" id="intro-num">5</span>
+        <i class="leader__scratch"></i><i class="leader__scratch leader__scratch--b"></i>
+        <i class="leader__dust"></i>
+      </div>
+      <div class="leader__vignette"></div>
+    </div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="film-warp" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence id="film-turb" type="fractalNoise" baseFrequency="0.008 0.06" numOctaves="1" seed="1" />
+        <feDisplacementMap id="film-disp" in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+
     <button class="intro__skip" id="intro-skip" type="button">Skip intro →</button>
   </div>
 
@@ -52,6 +81,9 @@
   <header class="topbar" id="topbar">
     <a class="topbar__logo" href="#cover" aria-label="Reel Well, back to the cover">Reel Well</a>
     <span class="topbar__current" id="topbar-current" aria-live="polite"></span>
+    <button class="topbar__fs" id="fs-btn" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen (F)" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fs-on" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fs-off" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+    </button>
     <button class="topbar__menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
       <span class="topbar__menu-label">Contents</span>
       <span class="topbar__burger" aria-hidden="true"><i></i><i></i></span>
@@ -643,8 +675,8 @@
     </div>
   </footer>
 
-  <script src="./js/main.js?v=16" defer></script>
-  <script src="./js/quiz.js?v=16" defer></script>
-  <script src="./js/crossword.js?v=16" defer></script>
+  <script src="./js/main.js?v=17" defer></script>
+  <script src="./js/quiz.js?v=17" defer></script>
+  <script src="./js/crossword.js?v=17" defer></script>
 </body>
 </html>

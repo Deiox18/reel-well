@@ -8,12 +8,12 @@
    ✏️ CONFIG: edit this block when the recordings and links are ready.
    - ready: false  → the card shows "Recording coming soon".
    - ready: true   → the card plays the file in `src`.
-   - type: "audio" (mp3) or "video" (mp4).
+   - type: "audio" (mp3 or m4a) or "video" (mp4).
    -------------------------------------------------------------------------- */
 const CONFIG = {
   media: {
-    A: { title: 'Welcome to Reel Well', speaker: 'Juan M. Palacios', type: 'audio', src: './assets/audio/editor-welcome.mp3', ready: false },
-    B: { title: 'The Reel Well Podcast: Rewatching without guilt', speaker: 'Juan D. Villanueva', type: 'audio', src: './assets/audio/feature-podcast.mp3', ready: false },
+    A: { title: 'Welcome to Reel Well', speaker: 'Juan M. Palacios', type: 'audio', src: './assets/audio/editor-welcome.m4a', ready: true },
+    B: { title: 'The Reel Well Podcast: Rewatching without guilt', speaker: 'Juan D. Villanueva', type: 'audio', src: './assets/audio/feature-podcast.m4a', ready: true },
     C: { title: 'Your quiz host', speaker: 'Erick S. Sanchez', type: 'audio', src: './assets/audio/quiz-host.mp3', ready: false },
     D: { title: 'Watch with intention', speaker: 'Diever S. Urbano', type: 'audio', src: './assets/audio/closing.mp3', ready: false }
   },
@@ -32,25 +32,53 @@ const CONFIG = {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const escapeHTML = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  /* ---------------- Intro: film-leader countdown ---------------- */
+  /* ---------------- Full screen (button, P key, play button) ---------------- */
+  const fsTarget = document.documentElement;
+  const fsSupported = !!(document.fullscreenEnabled && fsTarget.requestFullscreen);
+  const isFull = () => !!document.fullscreenElement;
+  const enterFull = () => { if (fsSupported && !isFull()) fsTarget.requestFullscreen().catch(() => {}); };
+  const exitFull = () => { if (isFull()) document.exitFullscreen().catch(() => {}); };
+
+  function setupFullscreen() {
+    const btn = $('#fs-btn');
+    if (!btn || !fsSupported) return;          // e.g. iPhone Safari: no page full screen
+    btn.hidden = false;
+    btn.addEventListener('click', () => (isFull() ? exitFull() : enterFull()));
+    document.addEventListener('fullscreenchange', () => {
+      const on = isFull();
+      btn.setAttribute('aria-pressed', String(on));
+      btn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+      btn.title = on ? 'Exit full screen (F)' : 'Full screen (F)';
+    });
+    document.addEventListener('keydown', (e) => {
+      if ((e.key !== 'f' && e.key !== 'F') || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target;
+      if (t.closest && t.closest('input, textarea, [contenteditable], .quiz')) return;
+      isFull() ? exitFull() : enterFull();
+    });
+  }
+
+  /* ---------------- Intro: press play, then the old film-leader countdown ---------------- */
   function runIntro(done) {
     if (!root.classList.contains('intro-on')) { done(); return; }
     const intro = $('#intro');
     const num = $('#intro-num');
-    const sweep = $('.intro__sweep', intro);
+    const sweep = $('.leader__sweep', intro);
     const skip = $('#intro-skip');
-    const SEC = 1000;      // one second per number: 3 · 2 · 1
-    let start = null;
-    let raf = 0;
-    let finished = false;
+    const play = $('#gate-play');
+    const turb = $('#film-turb');
+    const disp = $('#film-disp');
+    const FROM = 5;          // 5 · 4 · 3 · 2 · 1
+    const SEC = 850;         // ms per number
+    let start = null, raf = 0, finished = false, rolling = false, last = FROM, frame = 0;
 
     intro.removeAttribute('aria-hidden');
-    // (no auto-focus: it forced an early layout; Esc or Tab + Enter skip the intro)
 
     const finish = () => {
       if (finished) return;
       finished = true;
       cancelAnimationFrame(raf);
+      document.removeEventListener('keydown', onKey);
       try { sessionStorage.setItem('rw-intro-seen', '1'); } catch (e) { /* private mode */ }
       intro.classList.add('is-done');
       intro.setAttribute('aria-hidden', 'true');
@@ -59,22 +87,58 @@ const CONFIG = {
       setTimeout(() => intro.remove(), 1000);
     };
 
+    const burnOut = () => {
+      cancelAnimationFrame(raf);
+      intro.classList.add('is-burning');
+      // strong warp while the film "burns"
+      let k = 0;
+      const warp = () => {
+        k++;
+        disp.setAttribute('scale', String(6 + k * 4));
+        turb.setAttribute('seed', String(k));
+        if (k < 18 && !finished) raf = requestAnimationFrame(warp);
+      };
+      raf = requestAnimationFrame(warp);
+      setTimeout(finish, 650);
+    };
+
     const tick = (t) => {
       if (start === null) start = t;
       const elapsed = t - start;
-      const n = 3 - Math.floor(elapsed / SEC);
-      if (n <= 0) { finish(); return; }
-      num.textContent = n;
-      const frac = (elapsed % SEC) / SEC;
-      sweep.style.setProperty('--sweep', (frac * 360).toFixed(1) + 'deg');
+      const n = FROM - Math.floor(elapsed / SEC);
+      if (n <= 0) { burnOut(); return; }
+      if (n !== last) {
+        last = n;
+        num.textContent = n;
+        num.classList.remove('is-new'); void num.offsetWidth; num.classList.add('is-new');
+      }
+      // a little wobble every few frames, bigger right when the number changes
+      if (++frame % 3 === 0) {
+        const fresh = (elapsed % SEC) < 120;
+        turb.setAttribute('seed', String(frame % 97));
+        disp.setAttribute('scale', fresh ? '16' : String(4 + Math.random() * 5));
+      }
+      sweep.style.setProperty('--sweep', (((elapsed % SEC) / SEC) * 360).toFixed(1) + 'deg');
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
 
+    const roll = () => {
+      if (rolling) return;
+      rolling = true;
+      enterFull();                       // the click lets the browser go full screen
+      intro.classList.add('is-rolling');
+      num.textContent = FROM;
+      setTimeout(() => { raf = requestAnimationFrame(tick); }, 350);
+    };
+
+    function onKey(e) {
+      if (e.key === 'Escape') { finish(); return; }
+      if (!rolling && (e.key === 'Enter' || e.key === ' ') && e.target === document.body) { e.preventDefault(); roll(); }
+    }
+
+    play.addEventListener('click', roll);
     skip.addEventListener('click', finish);
-    document.addEventListener('keydown', function onKey(e) {
-      if (e.key === 'Escape') { finish(); document.removeEventListener('keydown', onKey); }
-    });
+    document.addEventListener('keydown', onKey);
   }
 
   function startCover() {
@@ -635,7 +699,8 @@ const CONFIG = {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const t = e.target;
       if (t.closest && t.closest('input, textarea, [contenteditable], .quiz')) return;
-      document.body.classList.toggle('present');
+      const on = document.body.classList.toggle('present');
+      on ? enterFull() : exitFull();
     });
   }
 
@@ -649,6 +714,7 @@ const CONFIG = {
   setupMedia();
   setupBienestar();
   setupPresentMode();
+  setupFullscreen();
   setupLazyBackgrounds();
   loadIncludes();
   setupScroll();

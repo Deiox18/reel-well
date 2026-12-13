@@ -36,8 +36,8 @@ Useful extras:
 
    | Slot | File | Title | Speaker |
    |---|---|---|---|
-   | A | `assets/audio/editor-welcome.mp3` | Welcome to Reel Well | Juan M. Palacios |
-   | B | `assets/audio/feature-podcast.mp3` | The Reel Well Podcast: Rewatching without guilt | Juan D. Villanueva |
+   | A | `assets/audio/editor-welcome.m4a` ✅ | Welcome to Reel Well | Juan M. Palacios |
+   | B | `assets/audio/feature-podcast.m4a` ✅ | The Reel Well Podcast: Rewatching without guilt | Juan D. Villanueva |
    | C | `assets/audio/quiz-host.mp3` | Your quiz host | Erick S. Sanchez |
    | D | `assets/audio/closing.mp3` | Watch with intention | Diever S. Urbano |
 
@@ -47,7 +47,7 @@ Useful extras:
 4. **Video instead of audio?** Put the mp4 in `assets/video/`, then in that slot set
    `type: 'video'` and `src: './assets/video/your-file.mp4'`.
 
-Keep files small: mp3 at 128 kbps is enough. Videos at 720p, under ~25 MB.
+Keep files small: mp3 or m4a at 128 kbps is enough (m4a from a phone recorder works as is). Videos at 720p, under ~25 MB.
 Nothing downloads until someone presses play.
 
 ---
@@ -94,7 +94,7 @@ js/crossword.js       crossword words, clues and game logic
 content/review.html   Derry Girls review (paste here)
 content/summary.html  Culture Shock summary (paste here)
 assets/img/           optimized photos (WebP) and favicon
-assets/audio/         put the mp3 recordings here
+assets/audio/         recordings (mp3 or m4a)
 assets/video/         optional mp4 recordings
 ```
 
