@@ -1441,3 +1441,8 @@ em { font-style: italic; }
 .q-best strong, .q-end__sub strong { color: var(--amber); font-weight: 600; }
 .q-end__sub { color: var(--muted); margin: -.4rem 0 .4rem; }
 @media (max-width: 600px) { .q-pop { right: 5.5rem; font-size: 1.5rem; } }
+
+/* Culture on Screen: deck line and byline inside the included texts */
+.culture-card__body .culture-card__deck { font-family: var(--f-display); font-style: italic; font-size: 1.3rem; line-height: 1.35; color: var(--ink); margin: 0 0 .3rem; }
+.culture-card__body .culture-card__byline { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: #9A5A1E; margin: 0 0 1.2rem; }
+.culture-card__body strong { color: var(--ink); font-weight: 600; }
