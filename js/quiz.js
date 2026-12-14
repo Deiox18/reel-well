@@ -6,17 +6,43 @@
 (() => {
   'use strict';
 
-  const QUESTIONS = [
-    { q: 'What is the country of origin of the series <em>La casa de papel</em>?', a: ['Mexico', 'Argentina', 'Spain', 'Colombia'], c: 2 },
-    { q: 'In which city is the series <em>Derry Girls</em> set?', a: ['Dublin', 'Derry', 'Belfast', 'London'], c: 1 },
-    { q: 'What do researchers call planned, social and attentive binge-watching?', a: ['Cringe-watching', 'Feast-watching', 'Slow-watching', 'Smart-watching'], c: 1 },
-    // Option B changed from "Adrenaline": Berk et al. (1989) found laughter also lowered epinephrine (adrenaline).
-    { q: 'Which stress hormone may laughter lower?', a: ['Insulin', 'Dopamine', 'Cortisol', 'Melatonin'], c: 2 },
-    { q: 'Which South Korean series about a deadly survival game became a global hit in 2021?', a: ['<em>Kingdom</em>', '<em>Squid Game</em>', '<em>Sweet Home</em>', '<em>All of Us Are Dead</em>'], c: 1 },
-    { q: 'In the “tragedy paradox” study, which film did the students watch?', a: ['<em>Titanic</em>', '<em>Atonement</em>', '<em>Coco</em>', '<em>Up</em>'], c: 1 },
-    { q: 'During COVID-19, which group of movie fans reported less psychological distress?', a: ['Comedy fans', 'Romance fans', 'Horror fans', 'Musical fans'], c: 2 },
-    { q: 'What is the warm feeling of connection after a meaningful film called?', a: ['Catharsis', 'Elevation', 'Nostalgia', 'Euphoria'], c: 1 }
+  // Question bank: easy movie and series culture. Each game picks ROUND random
+  // questions and shuffles the answers, so every round is different.
+  // c = index of the correct answer in a.
+  const BANK = [
+    { q: 'Which movie has the famous line “I\'ll be back”?', a: ['<em>Rocky</em>', '<em>The Terminator</em>', '<em>Die Hard</em>', '<em>RoboCop</em>'], c: 1 },
+    { q: 'Which animated film is set in Mexico during the Day of the Dead?', a: ['<em>Coco</em>', '<em>Encanto</em>', '<em>Moana</em>', '<em>Luca</em>'], c: 0 },
+    { q: 'In which country is Disney\'s <em>Encanto</em> set?', a: ['Mexico', 'Peru', 'Colombia', 'Brazil'], c: 2 },
+    { q: 'What is the name of Harry Potter\'s school of magic?', a: ['Narnia', 'Hogwarts', 'Mordor', 'Gotham'], c: 1 },
+    { q: 'What is the name of the cowboy toy in <em>Toy Story</em>?', a: ['Buzz', 'Rex', 'Woody', 'Jessie'], c: 2 },
+    { q: 'What is the name of the friendly snowman in <em>Frozen</em>?', a: ['Olaf', 'Sven', 'Kristoff', 'Hans'], c: 0 },
+    { q: 'Which superhero is also called “the Dark Knight”?', a: ['Superman', 'Spider-Man', 'Iron Man', 'Batman'], c: 3 },
+    { q: 'In <em>The Matrix</em>, what color is the pill that Neo takes?', a: ['Blue', 'Red', 'Green', 'White'], c: 1 },
+    { q: 'In <em>Shrek</em>, what animal is Shrek\'s talking best friend?', a: ['A horse', 'A cat', 'A donkey', 'A dragon'], c: 2 },
+    { q: 'In <em>The Lion King</em>, what is the name of Simba\'s father?', a: ['Scar', 'Mufasa', 'Rafiki', 'Timon'], c: 1 },
+    { q: 'Which series is about robbers in red suits and Dalí masks?', a: ['<em>Narcos</em>', '<em>Élite</em>', '<em>La casa de papel</em>', '<em>Dark</em>'], c: 2 },
+    { q: 'Which series has a girl with powers called Eleven?', a: ['<em>Stranger Things</em>', '<em>Wednesday</em>', '<em>The Witcher</em>', '<em>Dark</em>'], c: 0 },
+    { q: 'Which South Korean series about a deadly game became a global hit in 2021?', a: ['<em>Kingdom</em>', '<em>Squid Game</em>', '<em>Sweet Home</em>', '<em>All of Us Are Dead</em>'], c: 1 },
+    { q: 'What is the real name of Iron Man?', a: ['Bruce Wayne', 'Peter Parker', 'Steve Rogers', 'Tony Stark'], c: 3 },
+    { q: 'Which movie takes place on a blue alien world called Pandora?', a: ['<em>Avatar</em>', '<em>Dune</em>', '<em>Interstellar</em>', '<em>Alien</em>'], c: 0 },
+    { q: 'In <em>Finding Nemo</em>, what kind of fish is Nemo?', a: ['A shark', 'A clownfish', 'A goldfish', 'A tuna'], c: 1 },
+    { q: 'In the movie <em>E.T.</em>, what does the alien want to do?', a: ['Eat pizza', 'Fly to Paris', 'Phone home', 'Find a dog'], c: 2 },
+    { q: 'Which wizard says “You shall not pass!” in <em>The Lord of the Rings</em>?', a: ['Dumbledore', 'Gandalf', 'Merlin', 'Voldemort'], c: 1 },
+    { q: 'The yellow Minions first appeared in which movie?', a: ['<em>Shrek</em>', '<em>Madagascar</em>', '<em>Despicable Me</em>', '<em>Ice Age</em>'], c: 2 },
+    { q: 'In the series <em>Wednesday</em>, what is Wednesday\'s family name?', a: ['Addams', 'Simpson', 'Munster', 'Byers'], c: 0 },
+    { q: 'Who played Ken in the 2023 movie <em>Barbie</em>?', a: ['Chris Evans', 'Tom Holland', 'Ryan Gosling', 'Zac Efron'], c: 2 },
+    { q: 'What is the name of the ship in James Cameron\'s 1997 movie?', a: ['Titanic', 'Black Pearl', 'Poseidon', 'Nautilus'], c: 0 }
   ];
+  const ROUND = 10;
+  let QUESTIONS = [];
+  const shuffle = (arr) => { const a = arr.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+  function newRound() {
+    QUESTIONS = shuffle(BANK).slice(0, ROUND).map((Q) => {
+      const order = shuffle([0, 1, 2, 3]);
+      return { q: Q.q, a: order.map((k) => Q.a[k]), c: order.indexOf(Q.c) };
+    });
+  }
+  newRound();
   const TIME = 15;
   const KEYS = ['A', 'B', 'C', 'D'];
 
@@ -26,7 +52,9 @@
   const fullBtn = document.getElementById('quiz-full');
   if (!quiz || !screen) return;
 
-  let i = 0, score = 0, results = [], timer = 0, left = TIME, locked = false, deadline = 0;
+  let i = 0, score = 0, points = 0, streak = 0, results = [], timer = 0, left = TIME, locked = false, deadline = 0;
+  let best = 0;
+  try { best = +localStorage.getItem('rw-quiz-best') || 0; } catch (e) { /* private mode */ }
   let soundOn = false;
 
   /* ---------- Sound (Web Audio, muted by default) ---------- */
@@ -73,9 +101,10 @@
     stopTimer();
     screen.innerHTML = `
       <div class="q-start">
-        <p class="label">Game show · ${QUESTIONS.length} questions</p>
+        <p class="label">Movie trivia · ${ROUND} random questions</p>
         <p class="q-start__title">Are you <em>ready?</em></p>
-        <p>You have ${TIME} seconds for each question. Choose A, B, C or D.</p>
+        <p>${TIME} seconds per question. Answer fast for bonus points, and get 3 in a row for a streak bonus!</p>
+        ${best ? `<p class="q-best">Best score on this screen: <strong>${best}</strong> points</p>` : ''}
         <button type="button" class="btn" data-act="start">Start the quiz</button>
         <p class="q-keys">Keyboard: A–D or 1–4 to answer · Enter for next question</p>
       </div>`;
@@ -96,7 +125,7 @@
       <div class="q-top">
         <div class="q-meta">
           <span class="q-count">Question ${i + 1} / ${QUESTIONS.length}</span>
-          <span class="q-score">Score: ${score}</span>
+          <span class="q-score">Points: ${points}</span>
           ${dots()}
         </div>
         <div class="ring" aria-hidden="true">
@@ -145,7 +174,14 @@
     stopTimer();
     const Q = QUESTIONS[i];
     const right = k === Q.c;
-    if (right) score++;
+    let gain = 0;
+    if (right) {
+      score++; streak++;
+      const msLeft = Math.max(0, deadline - performance.now());
+      gain = 100 + Math.round(100 * msLeft / (TIME * 1000));   // faster = more points
+      if (streak >= 3) gain += 50;                              // streak bonus
+      points += gain;
+    } else streak = 0;
     results.push(right);
 
     screen.querySelectorAll('.q-answer').forEach((b) => {
@@ -158,9 +194,15 @@
 
     const msg = screen.querySelector('.q-feedback__msg');
     const plain = Q.a[Q.c].replace(/<[^>]+>/g, '');
-    if (right) { msg.textContent = 'Correct!'; sfx.right(); }
+    if (right) {
+      msg.textContent = streak >= 3 ? `Correct! 🔥 ${streak} in a row!` : 'Correct!';
+      sfx.right();
+      const pop = document.createElement('span');
+      pop.className = 'q-pop'; pop.textContent = `+${gain}`;
+      screen.querySelector('.q-top').appendChild(pop);
+    }
     else { msg.textContent = k === -1 ? `Time's up! It was ${KEYS[Q.c]}: ${plain}.` : `Not quite. It was ${KEYS[Q.c]}: ${plain}.`; msg.classList.add('is-wrong'); sfx.wrong(); }
-    screen.querySelector('.q-score').textContent = `Score: ${score}`;
+    screen.querySelector('.q-score').textContent = `Points: ${points}`;
     screen.querySelector('.q-dots').outerHTML = dots();
 
     const last = i === QUESTIONS.length - 1;
@@ -177,13 +219,16 @@
     stopTimer();
     const n = QUESTIONS.length;
     const msg = score === n ? 'Perfect score! You are a true movie expert.'
-      : score >= 6 ? 'Great job! You really know your screens.'
-      : score >= 4 ? 'Not bad! Read the magazine again and try one more time.'
+      : score >= 7 ? 'Great job! You really know your screens.'
+      : score >= 4 ? 'Not bad! Play again: the questions change every round.'
       : 'Time for a movie night… and a second try!';
+    const record = points > best;
+    if (record) { best = points; try { localStorage.setItem('rw-quiz-best', String(best)); } catch (e) { /* private mode */ } }
     screen.innerHTML = `
       <div class="q-end">
         <p class="label">Final score</p>
-        <p class="q-end__score"><em>${score}</em> / ${n}</p>
+        <p class="q-end__score"><em>${points}</em> pts</p>
+        <p class="q-end__sub">${score} / ${n} correct${record ? ' · <strong>New best score!</strong>' : ` · Best: ${best}`}</p>
         ${dots()}
         <p style="margin-top:1.2rem">${msg}</p>
         <button type="button" class="btn" data-act="again">Play again</button>
@@ -197,7 +242,7 @@
   screen.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.act === 'start' || b.dataset.act === 'again') { i = 0; score = 0; results = []; showQuestion(); }
+    if (b.dataset.act === 'start' || b.dataset.act === 'again') { newRound(); i = 0; score = 0; points = 0; streak = 0; results = []; showQuestion(); }
     else if (b.dataset.act === 'next') { i++; i < QUESTIONS.length ? showQuestion() : endScreen(); }
     else if (b.classList.contains('q-answer')) answer(+b.dataset.k);
   });

@@ -8,12 +8,17 @@
 
   // [answer, row, col, direction, clue]   A = across, D = down
   const WORDS = [
-    ['FEAST', 0, 4, 'D', '___-watching: planned, social and attentive viewing'],
-    ['RESILIENCE', 0, 8, 'D', 'Ability to recover from difficult situations'],
-    ['CATHARSIS', 2, 0, 'A', 'Emotional release, often after a sad or scary story'],
-    ['CORTISOL', 4, 1, 'A', 'Stress hormone that laughter may lower'],
-    ['ELEVATION', 7, 0, 'A', 'Feeling of warmth and connection after a meaningful film'],
-    ['BINGE', 9, 4, 'A', 'Watching many episodes in a row']
+    ['COMEDY', 0, 4, 'A', 'Movie genre that makes you laugh'],
+    ['DIRECTOR', 0, 8, 'D', 'Person who leads the making of a film'],
+    ['BATMAN', 2, 0, 'D', 'Superhero who protects Gotham City'],
+    ['POPCORN', 2, 3, 'A', 'Salty or sweet snack you eat at the cinema'],
+    ['COCO', 2, 6, 'D', 'Pixar film about a Mexican boy and the Day of the Dead'],
+    ['OSCAR', 3, 10, 'D', 'Famous golden award for the best movies'],
+    ['TITANIC', 4, 0, 'A', '1997 film about a giant ship that sinks'],
+    ['TRAILER', 4, 2, 'D', 'Short video that shows parts of a new film'],
+    ['SHREK', 6, 5, 'D', 'Green ogre who lives in a swamp'],
+    ['HORROR', 7, 5, 'A', 'Movie genre that makes you scream'],
+    ['SEQUEL', 9, 1, 'A', 'The next movie of a story, like “Toy Story 2”']
   ];
 
   const gridEl = document.getElementById('cw-grid');

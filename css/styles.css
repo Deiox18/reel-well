@@ -1427,3 +1427,17 @@ em { font-style: italic; }
 /* Skipping (no burn): just fade the dark intro away */
 .intro.is-revealing:not(.is-burning) { background: radial-gradient(ellipse at center, #5A4433 0%, #2E2219 55%, #120C09 100%); animation: flash-out .6s var(--ease) forwards; }
 .intro.is-revealing:not(.is-burning) .intro__flash, .intro.is-revealing:not(.is-burning) .gate { display: none; }
+
+/* Quiz: points pop-up, best score, end subtitle */
+.q-top { position: relative; }
+.q-pop {
+  position: absolute; right: 7.5rem; top: 50%;
+  font-family: var(--f-display); font-weight: 600; font-size: 2rem;
+  color: var(--amber); pointer-events: none;
+  animation: q-pop 1.1s var(--ease) forwards;
+}
+@keyframes q-pop { 0% { opacity: 0; transform: translateY(10px) scale(.8); } 20% { opacity: 1; transform: translateY(-6px) scale(1.1); } 100% { opacity: 0; transform: translateY(-40px) scale(1); } }
+.q-best { color: var(--muted); font-size: .9rem; }
+.q-best strong, .q-end__sub strong { color: var(--amber); font-weight: 600; }
+.q-end__sub { color: var(--muted); margin: -.4rem 0 .4rem; }
+@media (max-width: 600px) { .q-pop { right: 5.5rem; font-size: 1.5rem; } }
