@@ -39,7 +39,7 @@ Useful extras:
    | A | `assets/audio/editor-welcome.m4a` ✅ | Welcome to Reel Well | Juan M. Palacios |
    | B | `assets/audio/feature-podcast.m4a` ✅ | The Reel Well Podcast: Rewatching without guilt | Juan D. Villanueva |
    | C | `assets/audio/quiz-host.mp3` | Your quiz host | Erick S. Sanchez |
-   | D | `assets/audio/closing.mp3` | Watch with intention | Diever S. Urbano |
+   | D | `assets/audio/closing.mp3` ✅ | Watch with intention | Diever S. Urbano |
 
 2. Open `js/main.js`. At the top there is a `CONFIG` block. For each slot that has its file, change
    `ready: false` to `ready: true`.
