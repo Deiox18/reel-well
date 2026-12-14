@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Pinyon+Script&family=Poppins:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="./slides.css?v=3">
+  <link rel="stylesheet" href="./slides.css?v=4">
 </head>
 <body>
 
@@ -331,6 +331,11 @@
 </div>
 
 <div class="grain" aria-hidden="true"></div>
+<button class="fs-btn" id="fs-btn" type="button" aria-label="Full screen" hidden>
+  <svg class="fs-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+  <svg class="fs-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+  <span class="fs-label">Full screen</span>
+</button>
 <div class="strip" aria-hidden="true"><div class="strip-fill" id="strip-fill"></div></div>
 <div class="hud" aria-hidden="true">
   <span class="hud-logo">Reel Well</span>
@@ -338,6 +343,6 @@
   <span class="hud-count" id="hud-count"></span>
 </div>
 
-<script src="./slides.js?v=3"></script>
+<script src="./slides.js?v=4"></script>
 </body>
 </html>

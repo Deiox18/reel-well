@@ -84,7 +84,7 @@
   // Draw the film once when the pointer reaches the button, so it starts without a hiccup
   ['pointerenter', 'pointerdown', 'focus'].forEach((ev) =>
     document.getElementById('leader-play').addEventListener(ev, () => leader.classList.add('is-warming'), { once: true }));
-  document.getElementById('leader-play').addEventListener('click', startLeader);
+  document.getElementById('leader-play').addEventListener('click', () => { enterFull(); startLeader(); });
 
   /* Start: skip the leader if a slide number is in the address */
   const fromHash = parseInt((location.hash || '').slice(1), 10);
@@ -101,7 +101,8 @@
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const k = e.key;
     if (!started) {
-      if ([' ', 'Enter', 'ArrowRight', 'PageDown'].includes(k)) { e.preventDefault(); startLeader(); }
+      if (k === 'f' || k === 'F') toggleFull();
+      else if ([' ', 'Enter', 'ArrowRight', 'PageDown'].includes(k)) { e.preventDefault(); startLeader(); }
       return;
     }
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
@@ -128,9 +129,33 @@
     x0 = null;
   });
 
-  function toggleFull() {
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
-    else document.exitFullscreen?.();
+  /* Full screen: F key, the round button (for tablets) and the play button */
+  const root = document.documentElement;
+  const fsBtn = document.getElementById('fs-btn');
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const canFull = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  function enterFull() {
+    if (fsEl() || !canFull) return;
+    try {
+      const r = root.requestFullscreen ? root.requestFullscreen() : root.webkitRequestFullscreen();
+      if (r && r.catch) r.catch(() => {});
+    } catch (e) { /* not allowed here */ }
+  }
+  function exitFull() {
+    if (!fsEl()) return;
+    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  }
+  function toggleFull() { fsEl() ? exitFull() : enterFull(); }
+  function syncFull() {
+    const on = !!fsEl();
+    root.classList.toggle('is-full', on);
+    fsBtn.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
+  }
+  if (canFull) {
+    fsBtn.hidden = false;
+    fsBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleFull(); });
+    document.addEventListener('fullscreenchange', syncFull);
+    document.addEventListener('webkitfullscreenchange', syncFull);
   }
 
   window.addEventListener('hashchange', () => {

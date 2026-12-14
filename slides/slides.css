@@ -335,6 +335,20 @@ img { display: block; }
   background: repeating-linear-gradient(90deg, var(--amber) 0 10px, #0A0705 10px 16px);
   box-shadow: 0 0 14px rgba(233,162,91,.45);
 }
+.fs-btn {
+  position: fixed; top: 16px; right: 16px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px 0 14px;
+  border: 1px solid rgba(233,162,91,.55); border-radius: 999px; background: rgba(18,12,9,.6);
+  color: var(--cream); font: 500 14px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase;
+  cursor: pointer; opacity: .75; transition: opacity .3s, background .3s; -webkit-tap-highlight-color: transparent;
+}
+.fs-btn:hover, .fs-btn:focus-visible { opacity: 1; background: rgba(233,162,91,.18); }
+.fs-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fs-btn .fs-off, .is-full .fs-btn .fs-on { display: none; }
+.is-full .fs-btn .fs-off { display: block; }
+.is-full .fs-btn { opacity: .35; }
+.is-full .fs-btn .fs-label { display: none; }
+.is-full .fs-btn:hover { opacity: 1; }
 .hud { position: fixed; left: 28px; right: 28px; bottom: 18px; z-index: 30; display: flex; align-items: center; gap: 22px; pointer-events: none; transition: opacity .6s; }
 .hud-logo { font-family: var(--f-logo); font-size: 30px; color: var(--cream); }
 .hud-title { font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--amber); }
@@ -355,6 +369,6 @@ body.on-cover .hud, body.on-closing .hud { opacity: 0; }
   .slide { position: relative; opacity: 1; visibility: visible; transform: none; width: 1920px; height: 1080px; break-after: page; }
   .a { opacity: 1; animation: none !important; }
   .ghost { opacity: .045; }
-  .leader, .grain, .strip, .hud { display: none !important; }
+  .leader, .grain, .strip, .hud, .fs-btn { display: none !important; }
   * { animation: none !important; transition: none !important; }
 }
