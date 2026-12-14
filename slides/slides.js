@@ -1,6 +1,6 @@
 /* Reel Well · The presentation
    Keys: → / Space / PageDown = next · ← / PageUp = back · Home / End
-         F = full screen · M = open the magazine in a new tab
+         F = full screen · M = open the magazine (always in the same tab)
    The current slide is kept in the address (#3), so coming back to this tab
    after the magazine keeps you where you were. */
 (function () {
@@ -109,7 +109,7 @@
     else if (k === 'Home') go(0);
     else if (k === 'End') go(total - 1);
     else if (k === 'f' || k === 'F') toggleFull();
-    else if (k === 'm' || k === 'M') window.open('../', '_blank', 'noopener');
+    else if (k === 'm' || k === 'M') window.open('../', 'reelwell');
   });
 
   /* Click anywhere = next (links and buttons keep working) */
