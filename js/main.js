@@ -15,7 +15,7 @@ const CONFIG = {
     A: { title: 'Welcome to Reel Well', speaker: 'Juan M. Palacios', type: 'audio', src: './assets/audio/editor-welcome.m4a', ready: true },
     B: { title: 'The Reel Well Podcast: Rewatching without guilt', speaker: 'Juan D. Villanueva', type: 'audio', src: './assets/audio/feature-podcast.m4a', ready: true },
     C: { title: 'Your quiz host', speaker: 'Erick S. Sanchez', type: 'audio', src: './assets/audio/quiz-host.m4a', ready: true },
-    D: { title: 'Watch with intention', speaker: 'Diever S. Urbano', type: 'audio', src: './assets/audio/closing.mp3', ready: true }
+    D: { title: 'Watch with intention', speaker: 'Diever S. Urbano', type: 'audio', src: './assets/audio/closing.mp3?v=2', ready: true }
   },
   // Official Bienestar Universitario URL (leave '' until it is confirmed).
   bienestarUrl: 'https://bienestar.bogota.unal.edu.co/'
