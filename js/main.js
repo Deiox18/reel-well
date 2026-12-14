@@ -18,7 +18,7 @@ const CONFIG = {
     D: { title: 'Watch with intention', speaker: 'Diever S. Urbano', type: 'audio', src: './assets/audio/closing.mp3', ready: true }
   },
   // Official Bienestar Universitario URL (leave '' until it is confirmed).
-  bienestarUrl: ''
+  bienestarUrl: 'https://bienestar.bogota.unal.edu.co/'
 };
 
 /* -------------------------------------------------------------------------- */
