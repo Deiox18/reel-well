@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Pinyon+Script&family=Poppins:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="./slides.css?v=4">
+  <link rel="stylesheet" href="./slides.css?v=5">
 </head>
 <body>
 
@@ -251,7 +251,7 @@
       </header>
       <div class="program">
         <div class="ticket ticket--rule a" style="--d:3"><p class="t-num">01</p><p class="t-name">Ten random questions, four options each</p></div>
-        <div class="ticket ticket--rule a" style="--d:4"><p class="t-num">02</p><p class="t-name">Fifteen seconds per question</p></div>
+        <div class="ticket ticket--rule a" style="--d:4"><p class="t-num">02</p><p class="t-name">Twenty-five seconds per question</p></div>
         <div class="ticket ticket--rule a" style="--d:5"><p class="t-num">03</p><p class="t-name">Press the button first to answer</p></div>
         <div class="ticket ticket--rule a" style="--d:6"><p class="t-num">04</p><p class="t-name">Correct answer = a candy!</p></div>
       </div>
@@ -298,38 +298,6 @@
   </div>
 </div>
 
-<!-- Press play + film-leader countdown (same look as the magazine) -->
-<div class="leader" id="leader">
-  <div class="gate">
-    <div class="gate-beam" aria-hidden="true"></div>
-    <p class="gate-kicker">Issue 01 · December 2026</p>
-    <p class="gate-logo">Reel Well</p>
-    <button class="leader-play" id="leader-play" type="button" aria-label="Start the presentation">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M42 33 L70 50 L42 67 Z"/></svg>
-    </button>
-    <p class="leader-hint">Press play</p>
-  </div>
-  <div class="film" aria-hidden="true">
-    <div class="film-bg">
-      <div class="film-dial">
-        <div class="film-sweep"></div>
-        <svg class="film-marks" viewBox="0 0 500 500"><circle cx="250" cy="250" r="235"/><circle cx="250" cy="250" r="205"/></svg>
-        <span class="leader-num" id="leader-num">5</span>
-      </div>
-      <i class="film-grain"></i>
-      <i class="film-scratch"></i><i class="film-scratch film-scratch--b"></i>
-    </div>
-    <div class="film-vignette"></div>
-  </div>
-  <div class="film-flash" aria-hidden="true"></div>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="film-warp" x="-2%" y="-2%" width="104%" height="104%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.05" numOctaves="1" seed="4"/>
-      <feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </svg>
-</div>
-
 <div class="grain" aria-hidden="true"></div>
 <button class="fs-btn" id="fs-btn" type="button" aria-label="Full screen" hidden>
   <svg class="fs-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
@@ -343,6 +311,6 @@
   <span class="hud-count" id="hud-count"></span>
 </div>
 
-<script src="./slides.js?v=4"></script>
+<script src="./slides.js?v=5"></script>
 </body>
 </html>

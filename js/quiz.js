@@ -1,6 +1,6 @@
 /* ==========================================================================
    Reel Well · quiz.js
-   Game-show trivia: one question at a time, 15-second ring, A–D answers.
+   Game-show trivia: one question at a time, 25-second ring, A–D answers.
    Keyboard: A–D or 1–4 to answer, Enter / Space for "Next".
    ========================================================================== */
 (() => {
@@ -43,7 +43,7 @@
     });
   }
   newRound();
-  const TIME = 15;
+  const TIME = 25;
   const KEYS = ['A', 'B', 'C', 'D'];
 
   const quiz = document.getElementById('quiz');
